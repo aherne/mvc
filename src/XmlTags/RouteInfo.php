@@ -13,7 +13,7 @@ use Lucinda\MVC\XmlReader\Exception;
 class RouteInfo extends XmlElementInfo
 {
     protected string $id;
-    protected string $controller;
+    protected string $controller = "";
     protected string $view;
     protected string $format;
     

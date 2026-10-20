@@ -11,6 +11,7 @@ final class XmlReader
 {
 
     protected \SimpleXMLElement $simpleXMLElement;
+    private string $baseDirectory;
 
     /**
      * Reads XML supplied
@@ -20,14 +21,13 @@ final class XmlReader
      */
     public function __construct(string $xmlFilePath)
     {
-        if (!file_exists($xmlFilePath)) {
+        $absolutePath = realpath($xmlFilePath);
+        if ($absolutePath === false) {
             throw new XMLException("XML file not found: ".$xmlFilePath);
         }
-        $simpleXMLElement = simplexml_load_file($xmlFilePath);
-        if (!$simpleXMLElement) {
-            throw new XMLException("XML is unreadable or malformed: ".$xmlFilePath);
-        }
-        $this->simpleXMLElement = $simpleXMLElement;
+
+        $this->baseDirectory = dirname($absolutePath);
+        $this->simpleXMLElement = simplexml_load_file($absolutePath);
     }
 
 
@@ -44,10 +44,13 @@ final class XmlReader
         if (!$xml) {
             throw new XMLException("Tag not found in XML: ".$name);
         }
-        $xmlFilePath = (string) $xml["ref"];
-        if (!$xmlFilePath) {
+        $reference = (string) $xml["ref"];
+        if (!$reference) {
             throw new XMLException("It is mandatory for each root tag to reference a separate file: ".$name);
         }
+        $xmlFilePath = $this->baseDirectory
+            . DIRECTORY_SEPARATOR
+            . $reference;
         $xmlFilePath = $xmlFilePath.".xml";
         if (!file_exists($xmlFilePath)) {
             throw new XMLException("XML file not found: ".$xmlFilePath);
