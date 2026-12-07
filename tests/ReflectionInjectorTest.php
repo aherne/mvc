@@ -57,6 +57,16 @@ class ReflectionInjectorTest
             $results[] = (new Strings($e->getMessage()))->assertContains("Facet not available");
         }
 
+        try {
+            $injector->create('MissingFrameworkExceptionFixture');
+            $results[] = (new Booleans(false))->assertTrue(
+                'Missing class must fail'
+            );
+        } catch (\Lucinda\MVC\InstantiationException $error) {
+            $results[] = (new Booleans(
+                $error->getPrevious() instanceof \ReflectionException
+            ))->assertTrue('Native reflection failure remains available');
+        }
         return $results;
     }
 }

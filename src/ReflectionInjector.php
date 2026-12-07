@@ -3,7 +3,8 @@
 namespace Lucinda\MVC;
 
 /**
- * Implements a Facet constructor injector (for Controller, EventListener and Response\ViewResolver instances)
+ * Implements a Facet constructor injector (for Controller, EventListener and
+ * Response\ViewResolver instances)
  */
 final class ReflectionInjector
 {
@@ -24,7 +25,15 @@ final class ReflectionInjector
      */
     public function create(string $classToInstance): object
     {
-        $rc = new \ReflectionClass($classToInstance);
+        try {
+            $rc = new \ReflectionClass($classToInstance);
+        } catch (\ReflectionException $error) {
+            throw new InstantiationException(
+                'Cannot reflect class: ' . $classToInstance,
+                0,
+                $error
+            );
+        }
         $ctor = $rc->getConstructor();
         
         if (!$ctor || $ctor->getNumberOfParameters() === 0) {
