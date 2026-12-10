@@ -2,7 +2,7 @@
 
 namespace Test\Lucinda\MVC;
 
-use Lucinda\MVC\FacetException;
+use Lucinda\MVC\Exceptions\FacetException;
 use Lucinda\MVC\FacetRegistry;
 use Lucinda\UnitTest\Validator\Booleans;
 use Lucinda\UnitTest\Validator\Objects;

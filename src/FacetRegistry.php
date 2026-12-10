@@ -2,6 +2,8 @@
 
 namespace Lucinda\MVC;
 
+use Lucinda\MVC\Exceptions\FacetException;
+
 /**
  * Registry of facets handled by the MVC framework
  */

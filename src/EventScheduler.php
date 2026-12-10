@@ -2,6 +2,8 @@
 
 namespace Lucinda\MVC;
 
+use Lucinda\MVC\Exceptions\ConfigurationException;
+
 use Lucinda\MVC\EventListener\Faceted;
 use Lucinda\MVC\EventListener\MultiFaceted;
 use Lucinda\MVC\Response\Transformer\Transformer;

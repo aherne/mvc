@@ -2,6 +2,10 @@
 
 namespace Lucinda\MVC;
 
+use Lucinda\MVC\Exceptions\ConfigurationException;
+use Lucinda\MVC\Exceptions\FacetException;
+use Lucinda\MVC\Exceptions\InstantiationException;
+
 /**
  * Implements a Facet constructor injector (for Controller, EventListener and
  * Response\ViewResolver instances)

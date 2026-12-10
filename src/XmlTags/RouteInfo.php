@@ -1,11 +1,11 @@
 <?php
 namespace Lucinda\MVC\XmlTags;
 
-use Lucinda\MVC\ConfigurationException;
+use Lucinda\MVC\Exceptions\ConfigurationException;
 use Lucinda\MVC\Controller\ViewAware;
 use Lucinda\MVC\Controller\ViewUnaware;
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 
 /**
  * Detects route information from <route> XML tag

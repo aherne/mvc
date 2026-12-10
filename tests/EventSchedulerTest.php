@@ -2,7 +2,7 @@
 
 namespace Test\Lucinda\MVC;
 
-use Lucinda\MVC\ConfigurationException;
+use Lucinda\MVC\Exceptions\ConfigurationException;
 use Lucinda\MVC\EventScheduler;
 use Lucinda\MVC\EventType;
 use Lucinda\UnitTest\Validator\Arrays;

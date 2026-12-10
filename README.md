@@ -283,12 +283,12 @@ The package also includes small orchestration services:
 
 Main exception types exposed by the package:
 
-- [`ConfigurationException`](./src/ConfigurationException.php): invalid class wiring or invalid runtime configuration
-- [`FacetException`](./src/FacetException.php): invalid facet registration or injection
-- [`TerminationException`](./src/TerminationException.php): termination marker exception
-- [`XmlReader\Exception`](./src/XmlReader/Exception.php): invalid XML structure or missing XML files
-- [`Response\Exception`](./src/Response/Exception.php): invalid response composition
-- [`Response\Attachment\Exception`](./src/Response/Attachment/Exception.php): invalid attachment handling
+- [`ConfigurationException`](./src/Exceptions/ConfigurationException.php): invalid class wiring or invalid runtime configuration
+- [`FacetException`](./src/Exceptions/FacetException.php): invalid facet registration or injection
+- [`TerminationException`](./src/Exceptions/TerminationException.php): termination marker exception
+- [`XmlReader\Exception`](./src/Exceptions/XmlReader/Exception.php): invalid XML structure or missing XML files
+- [`Response\Exception`](./src/Exceptions/Response/Exception.php): invalid response composition
+- [`Response\Attachment\Exception`](./src/Exceptions/Response/Attachment/Exception.php): invalid attachment handling
 
 ## Testing
 

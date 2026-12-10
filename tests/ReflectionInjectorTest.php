@@ -2,8 +2,8 @@
 
 namespace Test\Lucinda\MVC;
 
-use Lucinda\MVC\ConfigurationException;
-use Lucinda\MVC\FacetException;
+use Lucinda\MVC\Exceptions\ConfigurationException;
+use Lucinda\MVC\Exceptions\FacetException;
 use Lucinda\MVC\FacetRegistry;
 use Lucinda\MVC\ReflectionInjector;
 use Lucinda\UnitTest\Validator\Booleans;
@@ -62,7 +62,7 @@ class ReflectionInjectorTest
             $results[] = (new Booleans(false))->assertTrue(
                 'Missing class must fail'
             );
-        } catch (\Lucinda\MVC\InstantiationException $error) {
+        } catch (\Lucinda\MVC\Exceptions\InstantiationException $error) {
             $results[] = (new Booleans(
                 $error->getPrevious() instanceof \ReflectionException
             ))->assertTrue('Native reflection failure remains available');

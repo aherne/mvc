@@ -1,7 +1,7 @@
 <?php
 namespace Lucinda\MVC\XmlTagsLists;
 
-use Lucinda\MVC\ConfigurationException;
+use Lucinda\MVC\Exceptions\ConfigurationException;
 
 /**
  * Implements the blueprint for XML tag list traversal, where each sub-tag is mapped by a class

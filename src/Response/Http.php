@@ -2,6 +2,8 @@
 
 namespace Lucinda\MVC\Response;
 
+use Lucinda\MVC\Exceptions\Response\Exception;
+
 use Lucinda\MVC\Response\Attachment\Partial;
 use Lucinda\MVC\Response\Transformer\Status as HttpStatusTransformer;
 use Lucinda\MVC\Response\Transformer\Headers as HttpHeadersTransformer;

@@ -2,7 +2,7 @@
 
 namespace Lucinda\MVC;
 
-use Lucinda\MVC\XmlReader\Exception as XmlException;
+use Lucinda\MVC\Exceptions\XmlReader\Exception as XmlException;
 use Lucinda\MVC\XmlTagsLists\ResolversList;
 use Lucinda\MVC\XmlTagsLists\RoutesList;
 use Lucinda\MVC\XmlTags\ApplicationInfo;

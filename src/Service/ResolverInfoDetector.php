@@ -2,7 +2,7 @@
 
 namespace Lucinda\MVC\Service;
 
-use Lucinda\MVC\ConfigurationException;
+use Lucinda\MVC\Exceptions\ConfigurationException;
 use Lucinda\MVC\Application;
 use Lucinda\MVC\XmlTags\ResolverInfo;
 use Lucinda\MVC\RequestValidator;

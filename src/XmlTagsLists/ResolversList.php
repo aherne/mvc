@@ -2,7 +2,7 @@
 namespace Lucinda\MVC\XmlTagsLists;
 
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 use Lucinda\MVC\XmlTags\ResolverInfo;
 
 /**

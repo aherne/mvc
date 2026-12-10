@@ -2,10 +2,10 @@
 
 namespace Lucinda\MVC\XmlTags;
 
-use Lucinda\MVC\ConfigurationException;
+use Lucinda\MVC\Exceptions\ConfigurationException;
 use Lucinda\MVC\Response\Resolver;
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 
 /**
  * Detects view resolver information from <resolver> XML tag

@@ -2,7 +2,7 @@
 namespace Lucinda\MVC;
 
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception as XMLException;
+use Lucinda\MVC\Exceptions\XmlReader\Exception as XMLException;
 
 /**
  * Reads main XML tree

@@ -3,7 +3,7 @@ namespace Lucinda\MVC\XmlTags;
 
 use Lucinda\MVC\Facet;
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 
 /**
  * Detects application information from <application> XML tag

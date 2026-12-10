@@ -2,6 +2,8 @@
 
 namespace Lucinda\MVC\Response;
 
+use Lucinda\MVC\Exceptions\Response\Exception;
+
 use Lucinda\MVC\Response;
 
 /**

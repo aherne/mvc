@@ -2,7 +2,7 @@
 namespace Lucinda\MVC\XmlTags;
 
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 
 /**
  * Detects information from a XML tag origin

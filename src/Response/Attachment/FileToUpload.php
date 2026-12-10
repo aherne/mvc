@@ -2,6 +2,8 @@
 
 namespace Lucinda\MVC\Response\Attachment;
 
+use Lucinda\MVC\Exceptions\Response\Attachment\Exception;
+
 /**
  * Implements logic of file to upload
  */

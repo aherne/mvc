@@ -3,7 +3,7 @@
 namespace Test\Lucinda\MVC;
 
 use Lucinda\MVC\FacetCollection;
-use Lucinda\MVC\FacetException;
+use Lucinda\MVC\Exceptions\FacetException;
 use Lucinda\UnitTest\Validator\Arrays;
 use Lucinda\UnitTest\Validator\Objects;
 use Lucinda\UnitTest\Validator\Strings;

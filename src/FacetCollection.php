@@ -2,6 +2,8 @@
 
 namespace Lucinda\MVC;
 
+use Lucinda\MVC\Exceptions\FacetException;
+
 /**
  * Implements a list of Facet (injectable) objects
  */
