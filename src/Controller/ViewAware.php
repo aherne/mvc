@@ -12,8 +12,8 @@ interface ViewAware extends Controller
 {
     /**
      * Executes controller and returns a view.
-     * 
-     * @return View
+     *
+     * @return View Resolved run produced by this view aware
      */
     function run(): View;
 }

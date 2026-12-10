@@ -12,15 +12,29 @@ use Lucinda\MVC\Exceptions\XmlReader\Exception;
  */
 class RouteInfo extends XmlElementInfo
 {
+    /**
+     * Identifier used to locate the configured entry
+     */
     protected string $id;
+    /**
+     * Fully qualified controller class selected for the configured route
+     */
     protected string $controller = "";
+    /**
+     * View data and optional template selected for rendering
+     */
     protected string $view;
+    /**
+     * Resolver format identifier
+     */
     protected string $format;
     
     /**
      * Reads <route> XML tag
-     * 
-     * @param Element $element
+     *
+     * @param Element $element Parsed element whose attributes and children are
+     * being processed
+     * @throws Exception If parse cannot complete with the supplied dependencies
      */
     protected function parse(Element $element): void
     {
@@ -36,8 +50,9 @@ class RouteInfo extends XmlElementInfo
 
     /**
      * Sets route id
-     * 
-     * @param array<string,string> $attributes
+     *
+     * @param array<string, string> $attributes XML or markup attributes indexed
+     * by attribute name
      * @throws Exception If XML is misconfigured.
      */
     protected function setID(array $attributes): void
@@ -51,7 +66,7 @@ class RouteInfo extends XmlElementInfo
     /**
      * Gets route unique identifier (eg: url)
      *
-     * @return string
+     * @return string Identifier used to locate the configured entry
      */
     public function getID(): string
     {
@@ -60,8 +75,9 @@ class RouteInfo extends XmlElementInfo
 
     /**
      * Sets controller
-     * 
-     * @param array<string,string> $attributes
+     *
+     * @param array<string, string> $attributes XML or markup attributes indexed
+     * by attribute name
      * @throws Exception If XML is misconfigured (wrong controller is defined).
      */
     protected function setController(array $attributes): void
@@ -84,7 +100,8 @@ class RouteInfo extends XmlElementInfo
     /**
      * Gets controller class name that handles exception handled.
      *
-     * @return string
+     * @return string Fully qualified controller class selected for the
+     * configured route
      */
     public function getController(): string
     {
@@ -93,8 +110,9 @@ class RouteInfo extends XmlElementInfo
 
     /**
      * Sets view
-     * 
-     * @param array<string,string> $attributes
+     *
+     * @param array<string, string> $attributes XML or markup attributes indexed
+     * by attribute name
      */
     protected function setView(array $attributes): void
     {
@@ -104,7 +122,7 @@ class RouteInfo extends XmlElementInfo
     /**
      * Gets file that holds what is displayed when error response is rendered.
      *
-     * @return string
+     * @return string View data and optional template selected for rendering
      */
     public function getView(): string
     {
@@ -113,8 +131,9 @@ class RouteInfo extends XmlElementInfo
 
     /**
      * Sets response format
-     * 
-     * @param array<string,string> $attributes
+     *
+     * @param array<string, string> $attributes XML or markup attributes indexed
+     * by attribute name
      */
     protected function setFormat(array $attributes): void
     {
@@ -124,7 +143,7 @@ class RouteInfo extends XmlElementInfo
     /**
      * Gets response format.
      *
-     * @return string
+     * @return string Resolver format identifier
      */
     public function getFormat(): string
     {

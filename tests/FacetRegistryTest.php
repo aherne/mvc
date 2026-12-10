@@ -11,8 +11,22 @@ use Test\Lucinda\MVC\Support\DemoAliasedFacet;
 use Test\Lucinda\MVC\Support\DemoFacet;
 use Test\Lucinda\MVC\Support\DemoFacetAlias;
 
+/**
+ * Exercises Lucinda\MVC\FacetRegistry through its test cases
+ *
+ * Public test methods return assertions for their named scenarios. Retained
+ * fixture objects are shared only within this test-class instance.
+ */
 class FacetRegistryTest
 {
+    /**
+     * Checks facet registry put behavior
+     *
+     * Covers: duplicate facet should fail; only be injected once.
+     *
+     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
+     * outcomes of this scenario
+     */
     public function put()
     {
         $results = [];
@@ -32,6 +46,14 @@ class FacetRegistryTest
         return $results;
     }
 
+    /**
+     * Checks facet registry put as behavior
+     *
+     * Covers: duplicate alias should fail; only be injected once.
+     *
+     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
+     * outcomes of this scenario
+     */
     public function putAs()
     {
         $results = [];
@@ -51,6 +73,12 @@ class FacetRegistryTest
         return $results;
     }
 
+    /**
+     * Checks facet registry get behavior
+     *
+     * @return \Lucinda\UnitTest\Result Value selected by the supplied key, or
+     * the operation-specific fallback
+     */
     public function get()
     {
         $registry = new FacetRegistry();
@@ -59,6 +87,12 @@ class FacetRegistryTest
         return new Booleans($registry->get(DemoFacet::class) === $facet)->assertTrue();
     }
 
+    /**
+     * Checks facet registry has behavior
+     *
+     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
+     * outcomes of this scenario
+     */
     public function has()
     {
         $registry = new FacetRegistry();

@@ -8,9 +8,9 @@ interface ViewResolver extends Resolver
 {
     /**
      * Resolves view into response body
-     * 
-     * @param View $view
-     * @return string
+     *
+     * @param View $view View data and optional template selected for rendering
+     * @return string Resolved resolve produced by this view resolver
      */
     function resolve(View $view): string;
 }

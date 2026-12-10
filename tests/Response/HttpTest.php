@@ -12,8 +12,20 @@ use Lucinda\UnitTest\Validator\Strings;
 use Test\Lucinda\MVC\Support\DemoBodyTransformer;
 use Test\Lucinda\MVC\Support\DemoViewResolver;
 
+/**
+ * Exercises Lucinda\MVC\Response\Http through its test cases
+ *
+ * Public test methods return assertions for their named scenarios. Retained
+ * fixture objects are shared only within this test-class instance.
+ */
 class HttpTest
 {
+    /**
+     * Checks http set status behavior
+     *
+     * @return \Lucinda\UnitTest\Result Assertion result for the observed API
+     * behavior
+     */
     public function setStatus()
     {
         $response = new Http();
@@ -24,6 +36,12 @@ class HttpTest
         return new Objects($status)->assertInstanceOf(HttpStatus::class);
     }
 
+    /**
+     * Checks http set header behavior
+     *
+     * @return \Lucinda\UnitTest\Result Assertion result for the observed API
+     * behavior
+     */
     public function setHeader()
     {
         $response = new Http();
@@ -35,6 +53,12 @@ class HttpTest
         return new Arrays($headers->get())->assertContainsKey("Authorization");
     }
 
+    /**
+     * Checks http run behavior
+     *
+     * @return \Lucinda\UnitTest\Result Assertion result for the observed API
+     * behavior
+     */
     public function run()
     {
         $response = new Http();
@@ -44,6 +68,12 @@ class HttpTest
         return new Strings($output)->assertEmpty();
     }
 
+    /**
+     * Checks http set body behavior
+     *
+     * @return \Lucinda\UnitTest\Result Assertion result for the observed API
+     * behavior
+     */
     public function setBody()
     {
         $response = new Http();
@@ -54,6 +84,12 @@ class HttpTest
         return new Strings($output)->assertEquals("asd");
     }
 
+    /**
+     * Checks http resolve behavior
+     *
+     * @return \Lucinda\UnitTest\Result Assertion result for the observed API
+     * behavior
+     */
     public function resolve()
     {
         $response = new Http();
@@ -64,6 +100,12 @@ class HttpTest
         return new Strings($output)->assertContains("home:");
     }
 
+    /**
+     * Checks http transform body behavior
+     *
+     * @return \Lucinda\UnitTest\Result Assertion result for the observed API
+     * behavior
+     */
     public function transformBody()
     {
         $response = new Http();

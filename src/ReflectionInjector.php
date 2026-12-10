@@ -12,12 +12,16 @@ use Lucinda\MVC\Exceptions\InstantiationException;
  */
 final class ReflectionInjector
 {
+    /**
+     * Facet registry supplying constructor dependencies
+     */
     private FacetRegistry $facets;
     
     /**
      * Initializes injector with registry
-     * 
-     * @param FacetRegistry $facets
+     *
+     * @param FacetRegistry $facets Registry supplying facet instances to
+     * reflected constructor parameters
      */
     public function __construct(FacetRegistry $facets)
     {
@@ -26,6 +30,10 @@ final class ReflectionInjector
     
     /**
      * Creates an instance and hydrates it with facets
+     *
+     * @param string $classToInstance Fully qualified class to construct using
+     * registered facets
+     * @return object Resolved create produced by this reflection injector
      */
     public function create(string $classToInstance): object
     {

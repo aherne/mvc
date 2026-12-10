@@ -10,13 +10,20 @@ use Lucinda\MVC\Exceptions\XmlReader\Exception as XMLException;
 final class XmlReader
 {
 
+    /**
+     * Parsed XML element retained while configuration is read
+     */
     protected \SimpleXMLElement $simpleXMLElement;
+    /**
+     * Base directory used to resolve relative XML include paths
+     */
     private string $baseDirectory;
 
     /**
      * Reads XML supplied
      *
-     * @param  string $xmlFilePath Relative location of XML file containing settings.
+     * @param string $xmlFilePath Relative location of XML file containing
+     * settings.
      * @throws XMLException If XML is misconfigured.
      */
     public function __construct(string $xmlFilePath)
@@ -32,10 +39,11 @@ final class XmlReader
 
 
     /**
-     * Gets tag based on name from main XML root or referenced XML file if "ref" attribute was set
+     * Gets tag based on name from main XML root or referenced XML file if "ref"
+     * attribute was set
      *
-     * @param  string $name
-     * @return Element
+     * @param string $name Name identifying the selected entry
+     * @return Element XML tag name selected from the configuration
      * @throws XMLException If XML is misconfigured.
      */
     public function getTag(string $name): Element
@@ -69,8 +77,9 @@ final class XmlReader
     
     /**
      * Checks if main XML has a tag
-     * 
-     * @return bool
+     *
+     * @return bool True when the selected entry satisfies this presence check
+     * @param string $name Name identifying the selected entry
      */
     public function hasTag(string $name): bool
     {

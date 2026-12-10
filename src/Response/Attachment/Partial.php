@@ -12,17 +12,33 @@ use Lucinda\MVC\Response;
 final class Partial implements Response
 {
     const SUPPORTED_STATUSES = [206, 416];
+    /**
+     * Verified file metadata used while delivering the attachment
+     */
     private FileToUpload $fileToUpload;
+    /**
+     * Filesystem path used to open the selected file
+     */
     private string $filePath;
+    /**
+     * Whether the temporary file is removed after delivery
+     */
     private bool $cleanupAfter;
+    /**
+     * Requested HTTP byte-range expression
+     */
     private string $range;
 
     /**
-     * Sets up the class with file about to be outputted, requested byte range and whether or not to delete it afterwards
+     * Sets up the class with file about to be outputted, requested byte range
+     * and whether or not to delete it afterwards
      *
-     * @param string $filePath
-     * @param string $range
-     * @param bool $cleanupAfter
+     * @param string $filePath Filesystem path used to open the selected file
+     * @param string $range Requested HTTP byte-range expression
+     * @param bool $cleanupAfter Whether the temporary file is removed after
+     * delivery
+     * @throws Exception If   construct cannot complete with the supplied
+     * dependencies
      */
     public function __construct(string $filePath, string $range, bool $cleanupAfter)
     {
@@ -39,7 +55,8 @@ final class Partial implements Response
     /**
      * Executes partial attachment logic
      *
-     * @return void
+     * @return void No return value
+     * @throws Exception If run cannot complete with the supplied dependencies
      */
     public function run(): void
     {
@@ -95,8 +112,9 @@ final class Partial implements Response
     /**
      * Computes start/end byte coordinates from Range header
      *
-     * @param int $fileSize
-     * @return array<int,int>
+     * @param int $fileSize Total file size measured in bytes
+     * @return array<int, int> Requested start and end byte positions, indexed
+     * by coordinate
      */
     private function getRangeCoordinates(int $fileSize): array
     {
@@ -147,8 +165,8 @@ final class Partial implements Response
     /**
      * Sends 416 response and terminates
      *
-     * @param int $fileSize
-     * @return void
+     * @param int $fileSize Total file size measured in bytes
+     * @return void No return value
      */
     private function sendUnsatisfiableRange(int $fileSize): void
     {
@@ -159,12 +177,13 @@ final class Partial implements Response
 
     /**
      * Sends 206 response without terminating
-     * 
-     * @param int $start
-     * @param int $end
-     * @param int $length
-     * @param int $fileSize
-     * @return void
+     *
+     * @param int $start Start position of the selected byte interval
+     * @param int $end End position of the selected byte interval
+     * @param int $length Number of bytes or characters processed by this
+     * operation
+     * @param int $fileSize Total file size measured in bytes
+     * @return void No return value
      */
     private function sendPartialContent(int $start, int $end, int $length, int $fileSize): void
     {

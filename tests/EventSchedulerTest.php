@@ -11,8 +11,24 @@ use Test\Lucinda\MVC\Support\DemoFacetedListener;
 use Test\Lucinda\MVC\Support\DemoTransformerListener;
 use Test\Lucinda\MVC\Support\DemoUnFacetedListener;
 
+/**
+ * Exercises Lucinda\MVC\EventScheduler through its test cases
+ *
+ * Public test methods return assertions for their named scenarios. Retained
+ * fixture objects are shared only within this test-class instance.
+ */
 class EventSchedulerTest
 {
+    /**
+     * Checks event scheduler add behavior
+     *
+     * Covers: duplicate listener should fail; Event already registered;
+     * response listener should implement transformer; Response event listeners
+     * must implement.
+     *
+     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
+     * outcomes of this scenario
+     */
     public function add()
     {
         $results = [];
@@ -56,6 +72,12 @@ class EventSchedulerTest
         return $results;
     }
 
+    /**
+     * Checks event scheduler get behavior
+     *
+     * @return list<\Lucinda\UnitTest\Result> Value selected by the supplied
+     * key, or the operation-specific fallback
+     */
     public function get()
     {
         $scheduler = new EventScheduler();

@@ -12,12 +12,15 @@ use Lucinda\MVC\Response\Transformer\Body as BodyTransformer;
  */
 abstract class Basic implements Response
 {
+    /**
+     * Response body emitted to the caller
+     */
     private ?string $body = null;
 
     /**
      * Sets response body
      *
-     * @param string $body
+     * @param string $body Response body emitted to the caller
      */
     public function setBody(string $body): void
     {
@@ -26,10 +29,12 @@ abstract class Basic implements Response
     
     /**
      * Resolves view into response body
-     * 
-     * @param View $view
-     * @param ViewResolver $resolver
-     * @throws Exception If response could not be compiled due to a logical error
+     *
+     * @param View $view View data and optional template selected for rendering
+     * @param ViewResolver $resolver View resolver used to convert the view into
+     * response text
+     * @throws Exception If response could not be compiled due to a logical
+     * error
      */
     public function resolve(View $view, ViewResolver $resolver): void
     {
@@ -40,10 +45,13 @@ abstract class Basic implements Response
     }
     
     /**
-     * Applies transformation on response body without exposing the Response object
-     * 
-     * @param BodyTransformer $transformer
-     * @throws Exception If response could not be compiled due to a logical error
+     * Applies transformation on response body without exposing the Response
+     * object
+     *
+     * @param BodyTransformer $transformer Response transformer applied before
+     * output is emitted
+     * @throws Exception If response could not be compiled due to a logical
+     * error
      */
     public function transformBody(BodyTransformer $transformer): void
     {
@@ -63,8 +71,8 @@ abstract class Basic implements Response
 
     /**
      * Sends response body back to caller
-     * 
-     * @param string $body
+     *
+     * @param string $body Response body emitted to the caller
      */
     abstract protected function emit(string $body): void;
 }

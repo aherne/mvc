@@ -12,13 +12,20 @@ use Lucinda\MVC\Response;
 final class Blank implements Response
 {
     const SUPPORTED_STATUSES = [204, 205, 304];
+    /**
+     * Outcome or HTTP status selected for the response
+     */
     private HttpStatus $status;
+    /**
+     * Header values indexed by name
+     */
     protected Headers $headers;
     
     /**
      * Saves http status received
-     * 
-     * @param HttpStatus $status
+     *
+     * @param HttpStatus $status Outcome or HTTP status selected for the
+     * response
      * @throws Exception If not supported HTTP statuses are received
      */
     public function __construct(HttpStatus $status)
@@ -36,9 +43,9 @@ final class Blank implements Response
     /**
      * Sets response header
      *
-     * @param string $key
-     * @param string|string[] $value
-     * @return void
+     * @param string $key Lookup key used to select the stored entry
+     * @param string|string[] $value Value associated with the selected entry
+     * @return void No return value
      */
     public function setHeader(string $key, string|array $value): void
     {

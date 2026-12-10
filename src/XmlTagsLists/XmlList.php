@@ -11,9 +11,11 @@ interface XmlList
 {
     /**
      * Converts Element received (encapsulating a parsed XML tag) into an array
-     * 
-     * @param Element $element
-     * @return array<string,XmlElementInfo>
+     *
+     * @param Element $element Parsed element whose attributes and children are
+     * being processed
+     * @return array<string, XmlElementInfo> Ordered values assembled by this
+     * xml list
      */
     function convert(Element $element): array;
 }

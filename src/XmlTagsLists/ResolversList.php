@@ -12,9 +12,13 @@ final class ResolversList extends TagsLists implements XmlList
 {
     /**
      * Converts Element received (encapsulating a parsed XML tag) into an array
-     * 
-     * @param Element $element
-     * @return array<string,ResolverInfo>
+     *
+     * @param Element $element Parsed element whose attributes and children are
+     * being processed
+     * @return array<string, ResolverInfo> Ordered values assembled by this
+     * resolvers list
+     * @throws Exception If convert cannot complete with the supplied
+     * dependencies
      */
     public function convert(Element $element): array
     {
@@ -33,8 +37,8 @@ final class ResolversList extends TagsLists implements XmlList
 
     /**
      * Gets class expected to handle the subtag
-     * 
-     * @return string
+     *
+     * @return string Required base type of each mapped child-tag definition
      */
     protected function getChildTagBaseClass(): string
     {

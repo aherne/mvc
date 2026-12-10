@@ -12,15 +12,26 @@ use Lucinda\MVC\Response\Attachment\Partial;
  */
 final class ByStatus implements Response
 {
+    /**
+     * Outcome or HTTP status selected for the response
+     */
     private HttpStatus $status;
+    /**
+     * Header values indexed by name
+     */
     protected Headers $headers;
+    /**
+     * Response body emitted to the caller
+     */
     private ?string $body = null;
 
     /**
      * Sets HTTP status of response
-     * 
-     * @param HttpStatus $status
-     * @throws Exception If HTTP statuses are already covered by separate response classes
+     *
+     * @param HttpStatus $status Outcome or HTTP status selected for the
+     * response
+     * @throws Exception If HTTP statuses are already covered by separate
+     * response classes
      */
     public function __construct(HttpStatus $status)
     {
@@ -38,9 +49,9 @@ final class ByStatus implements Response
     /**
      * Sets response header
      *
-     * @param string $key
-     * @param string|string[] $value
-     * @return void
+     * @param string $key Lookup key used to select the stored entry
+     * @param string|string[] $value Value associated with the selected entry
+     * @return void No return value
      */
     public function setHeader(string $key, string|array $value): void
     {
@@ -49,8 +60,8 @@ final class ByStatus implements Response
 
     /**
      * Sets custom body to headers-based resonse
-     * 
-     * @param string $body
+     *
+     * @param string $body Response body emitted to the caller
      */
     public function setBody(string $body): void
     {

@@ -8,8 +8,20 @@ use Lucinda\MVC\XmlTagsLists\RoutesList;
 use Lucinda\UnitTest\Validator\Arrays;
 use Lucinda\UnitTest\Validator\Objects;
 
+/**
+ * Exercises Lucinda\MVC\XmlTagsLists\RoutesList through its test cases
+ *
+ * Public test methods return assertions for their named scenarios. Retained
+ * fixture objects are shared only within this test-class instance.
+ */
 class RoutesListTest
 {
+    /**
+     * Checks routes list convert behavior
+     *
+     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
+     * outcomes of this scenario
+     */
     public function convert()
     {
         $element = new Element(

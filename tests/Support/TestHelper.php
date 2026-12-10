@@ -2,10 +2,17 @@
 
 namespace Test\Lucinda\MVC\Support;
 
+/**
+ * Owns private files and subprocess helpers used by the package dispatch tests
+ */
 final class TestHelper
 {
     /**
-     * @return array{status:int,output:string}
+     * Executes a separate PHP process and captures its output for assertions
+     *
+     * @return array{status:int, output:string} Ordered values assembled by this
+     * test helper
+     * @param string $code PHP source executed in the isolated test subprocess
      */
     public static function runPhp(string $code): array
     {
@@ -24,6 +31,13 @@ final class TestHelper
         ];
     }
 
+    /**
+     * Creates a private file containing the supplied fixture text
+     *
+     * @param string $contents Contents accumulated or decoded by this component
+     * @param string $extension Extension appended to the temporary fixture file
+     * @return string Resolved create temp file produced by this test helper
+     */
     public static function createTempFile(string $contents, string $extension = "txt"): string
     {
         $file = tempnam(sys_get_temp_dir(), "mvc_file_");

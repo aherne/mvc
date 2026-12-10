@@ -4,16 +4,23 @@ namespace Lucinda\MVC\XmlTagsLists;
 use Lucinda\MVC\Exceptions\ConfigurationException;
 
 /**
- * Implements the blueprint for XML tag list traversal, where each sub-tag is mapped by a class
+ * Implements the blueprint for XML tag list traversal, where each sub-tag is
+ * mapped by a class
  */
 abstract class TagsLists
 {
+    /**
+     * Fully qualified class constructed for each child XML tag
+     */
     protected string $tagClass;
 
     /**
      * Sets class that will maps the XML tag
-     * 
-     * @param string $tagClass
+     *
+     * @param string $tagClass Fully qualified class constructed for each child
+     * XML tag
+     * @throws ConfigurationException If required settings or dependencies are
+     * missing or invalid
      */
     public function __construct(string $tagClass)
     {
@@ -26,8 +33,8 @@ abstract class TagsLists
 
     /**
      * Gets class expected to handle the subtag
-     * 
-     * @return string
+     *
+     * @return string Required base type of each mapped child-tag definition
      */
     abstract protected function getChildTagBaseClass(): string;
 }

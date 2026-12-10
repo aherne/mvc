@@ -8,9 +8,10 @@ interface Body extends Transformer
 {
     /**
      * Transforms response string into another string
-     * 
-     * @param string $source
-     * @return string
+     *
+     * @param string $source Source text consumed by the parser or conversion
+     * operation
+     * @return string Resolved transform produced by this body
      */
     function transform(string $source): string;
 }

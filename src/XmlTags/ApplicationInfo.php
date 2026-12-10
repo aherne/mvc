@@ -10,16 +10,32 @@ use Lucinda\MVC\Exceptions\XmlReader\Exception;
  */
 class ApplicationInfo extends XmlElementInfo implements Facet
 {
+    /**
+     * Resolver format used when no explicit format was requested
+     */
     protected string $defaultFormat;
+    /**
+     * Route selected when no route identifier was supplied
+     */
     protected string $defaultRoute;
+    /**
+     * Directory containing the configured view templates
+     */
     protected string $viewsFolder;
+    /**
+     * File extension appended to view template names
+     */
     protected string $viewsExtension;
+    /**
+     * Application version declared by configuration
+     */
     protected string $version;
      
     /**
      * Reads <application> XML tag
-     * 
-     * @param Element $element
+     *
+     * @param Element $element Parsed element whose attributes and children are
+     * being processed
      */
     protected function parse(Element $element): void
     {
@@ -33,8 +49,9 @@ class ApplicationInfo extends XmlElementInfo implements Facet
 
     /**
      * Sets default response format
-     * 
-     * @param array<string,string> $attributes
+     *
+     * @param array<string, string> $attributes XML or markup attributes indexed
+     * by attribute name
      * @throws Exception If XML is misconfigured.
      */
     protected function setDefaultFormat(array $attributes): void
@@ -48,7 +65,7 @@ class ApplicationInfo extends XmlElementInfo implements Facet
     /**
      * Gets default response display format
      *
-     * @return string
+     * @return string Resolver format used when no explicit format was requested
      */
     public function getDefaultFormat(): string
     {
@@ -57,8 +74,9 @@ class ApplicationInfo extends XmlElementInfo implements Facet
 
     /**
      * Sets default route id
-     * 
-     * @param array<string,string> $attributes
+     *
+     * @param array<string, string> $attributes XML or markup attributes indexed
+     * by attribute name
      * @throws Exception If XML is misconfigured.
      */
     protected function setDefaultRoute(array $attributes): void
@@ -72,7 +90,7 @@ class ApplicationInfo extends XmlElementInfo implements Facet
     /**
      * Gets default route id
      *
-     * @return string
+     * @return string Route selected when no route identifier was supplied
      */
     public function getDefaultRoute(): string
     {
@@ -81,8 +99,8 @@ class ApplicationInfo extends XmlElementInfo implements Facet
 
     /**
      * Gets folder where views are located
-     * 
-     * @return string
+     *
+     * @return string Directory containing the configured view templates
      */
     public function getViewsFolder(): string
     {
@@ -91,8 +109,8 @@ class ApplicationInfo extends XmlElementInfo implements Facet
 
     /**
      * Gets extension of view files
-     * 
-     * @return string
+     *
+     * @return string File extension appended to view template names
      */
     public function getViewsExtension(): string
     {
@@ -102,7 +120,7 @@ class ApplicationInfo extends XmlElementInfo implements Facet
     /**
      * Gets application version.
      *
-     * @return string
+     * @return string Application version declared by configuration
      */
     public function getVersion(): string
     {

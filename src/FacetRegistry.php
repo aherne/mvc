@@ -9,14 +9,21 @@ use Lucinda\MVC\Exceptions\FacetException;
  */
 final class FacetRegistry
 {
-    /** @var array<class-string, object> */
+    /**
+     * Injectable facet instances indexed by their registered type
+     *
+     * @var array<class-string, object>
+     */
     private array $facets = [];
     
     /**
      * Puts facet in collection
-     * 
-     * @param Facet $facet
-     * @return void
+     *
+     * @param Facet $facet Facet instance published under its type or an
+     * explicit alias
+     * @return void No return value
+     * @throws FacetException If put cannot complete with the supplied
+     * dependencies
      */
     public function put(Facet $facet): void
     {
@@ -28,10 +35,11 @@ final class FacetRegistry
     
     /**
      * Puts facet in collection by id
-     * 
-     * @param string $id
-     * @param Facet $facet
-     * @return void
+     *
+     * @param string $id Identifier used to locate the configured entry
+     * @param Facet $facet Facet instance published under its type or an
+     * explicit alias
+     * @return void No return value
      * @throws FacetException If facet was already injected
      */
     public function putAs(string $id, Facet $facet): void
@@ -44,9 +52,10 @@ final class FacetRegistry
     
     /**
      * Attempts to get facet by its unique identifier (class name or id)
-     * 
-     * @param string $type
-     * @return Facet
+     *
+     * @param string $type Class or value category expected by the operation
+     * @return Facet Value selected by the supplied key, or the
+     * operation-specific fallback
      */
     public function get(string $type): Facet
     {
@@ -55,8 +64,9 @@ final class FacetRegistry
     
     /**
      * Checks if facet already exists in collection
-     * 
-     * @return bool
+     *
+     * @return bool True when the selected entry satisfies this presence check
+     * @param string $type Class or value category expected by the operation
      */
     public function has(string $type): bool
     {

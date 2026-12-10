@@ -8,18 +8,25 @@ use Lucinda\MVC\Application;
 use Lucinda\MVC\RequestValidator;
 
 /**
- * Compiles final view by binding Application, RequestValidator and optional controller-derived View objects
+ * Compiles final view by binding Application, RequestValidator and optional
+ * controller-derived View objects
  */
 final class ViewDetector
 {
+    /**
+     * View data and optional template selected for rendering
+     */
     private ?View $view = null;
     
     /**
      * Bootstraps the compilation process
-     * 
-     * @param Application $application
-     * @param RequestValidator $validatedRequest
-     * @param ?View $filledView
+     *
+     * @param Application $application Parsed application configuration used to
+     * select routes and resolvers
+     * @param RequestValidator $validatedRequest Validated route and response
+     * format for this request
+     * @param ?View $filledView View populated by the controller and inspected
+     * for an explicit template
      */
     public function __construct(
         Application $application,
@@ -39,11 +46,14 @@ final class ViewDetector
 
     /**
      * Detects location of view template file, if any
-     * 
-     * @param Application $application
-     * @param RequestValidator $validatedRequest
-     * @param ?View $filledView
-     * @return ?string
+     *
+     * @param Application $application Parsed application configuration used to
+     * select routes and resolvers
+     * @param RequestValidator $validatedRequest Validated route and response
+     * format for this request
+     * @param ?View $filledView View populated by the controller and inspected
+     * for an explicit template
+     * @return ?string Template path selected for the resolved view
      * @throws ConfigurationException If application is wrongly configured
      */
     private function getTemplate(
@@ -76,8 +86,8 @@ final class ViewDetector
 
     /**
      * Gets view detected
-     * 
-     * @return View
+     *
+     * @return View View data and optional template selected for rendering
      */
     public function getView(): ?View
     {

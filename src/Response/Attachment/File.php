@@ -11,15 +11,26 @@ use Lucinda\MVC\Response;
  */
 final class File implements Response
 {
+    /**
+     * Verified file metadata used while delivering the attachment
+     */
     private FileToUpload $fileToUpload;
+    /**
+     * Filesystem path used to open the selected file
+     */
     private string $filePath;
+    /**
+     * Whether the temporary file is removed after delivery
+     */
     private bool $cleanupAfter;
 
     /**
-     * Sets up the class with file about to be outputed and whether or not to delete it afterwards
-     * 
-     * @param string $filePath
-     * @param bool $cleanupAfter
+     * Sets up the class with file about to be outputed and whether or not to
+     * delete it afterwards
+     *
+     * @param string $filePath Filesystem path used to open the selected file
+     * @param bool $cleanupAfter Whether the temporary file is removed after
+     * delivery
      */
     public function __construct(string $filePath, bool $cleanupAfter)
     {
@@ -32,7 +43,8 @@ final class File implements Response
     /**
      * Executes attachment logic
      *
-     * @return void
+     * @return void No return value
+     * @throws Exception If run cannot complete with the supplied dependencies
      */
     public function run(): void
     {

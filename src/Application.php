@@ -14,14 +14,24 @@ use Lucinda\MVC\XmlTags\RouteInfo;
  */
 abstract class Application
 {
+    /**
+     * XML reader retained while application sections are mapped
+     */
     protected XmlReader $reader;
+    /**
+     * Parsed application defaults shared with route and resolver validation
+     */
     protected ApplicationInfo $applicationInfo;
     
     /**
+     * Route definitions indexed by their configured identifiers
+     *
      * @var array<string,RouteInfo>
      */
     protected array $routes=array();
     /**
+     * Resolver definitions indexed by output format
+     *
      * @var array<string,ResolverInfo>
      */
     protected array $formats=array();
@@ -41,8 +51,9 @@ abstract class Application
     }
     
     /**
-     * Sets information about application based on contents of "application" XML tag
-     * 
+     * Sets information about application based on contents of "application" XML
+     * tag
+     *
      * @throws XmlException If xml content has failed validation.
      */
     protected function setApplicationInfo(): void
@@ -52,6 +63,9 @@ abstract class Application
     
     /**
      * Gets information about application
+     *
+     * @return ApplicationInfo Parsed application defaults shared with route and
+     * resolver validation
      */
     public function getApplicationInfo(): ApplicationInfo
     {
@@ -73,8 +87,9 @@ abstract class Application
     /**
      * Gets content of tag resolver encapsulated as Format objects
      *
-     * @param string $format
-     * @return ResolverInfo|NULL
+     * @param string $format Resolver format identifier
+     * @return ResolverInfo | NULL Resolver definitions indexed by their
+     * configured output format
      */
     public function getResolvers(string $format): ?ResolverInfo
     {
@@ -95,8 +110,9 @@ abstract class Application
     /**
      * Reads content of tag routes encapsulated as Route objects
      *
-     * @param string $id
-     * @return RouteInfo|NULL
+     * @param string $id Identifier used to locate the configured entry
+     * @return RouteInfo | NULL Route definitions indexed by their configured
+     * route identifier
      */
     public function getRoutes(string $id): ?RouteInfo
     {

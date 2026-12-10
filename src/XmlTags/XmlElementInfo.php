@@ -11,8 +11,9 @@ abstract class XmlElementInfo
 {
     /**
      * Parses information obtained from the XML tag
-     * 
-     * @param Element $element
+     *
+     * @param Element $element Parsed element whose attributes and children are
+     * being processed
      */
     public function __construct(Element $element)
     {
@@ -21,8 +22,9 @@ abstract class XmlElementInfo
 
     /**
      * Parses information obtained from the XML tag
-     * 
-     * @param Element $element
+     *
+     * @param Element $element Parsed element whose attributes and children are
+     * being processed
      * @throws Exception If XML is misconfigured.
      */
     abstract protected function parse(Element $element);

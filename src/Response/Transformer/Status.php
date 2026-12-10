@@ -10,6 +10,9 @@ interface Status extends Transformer
 {
     /**
      * Gets HTTP status to send
+     *
+     * @return HttpStatus HTTP response status code selected for this route or
+     * response
      */
     function getHttpStatus(): HttpStatus;
 }

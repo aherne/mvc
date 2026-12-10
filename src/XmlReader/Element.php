@@ -6,20 +6,27 @@ namespace Lucinda\MVC\XmlReader;
  */
 final class Element
 {
+    /**
+     * Name identifying the selected entry
+     */
     private string $name;
     /**
+     * XML or markup attributes indexed by attribute name
+     *
      * @var array<string,string>
      */
     private array $attributes=[];
     /**
+     * Ordered child nodes belonging to the current container
+     *
      * @var array<string,Element[]>
      */
     private array $children=[];
 
     /**
      * Bootstraps the process.
-     * 
-     * @param \SimpleXMLElement $node
+     *
+     * @param \SimpleXMLElement $node Parsed node being inspected or rendered
      */
     public function __construct(\SimpleXMLElement $node)
     {
@@ -30,8 +37,8 @@ final class Element
     
     /**
      * Detects tag name
-     * 
-     * @param \SimpleXMLElement $node
+     *
+     * @param \SimpleXMLElement $node Parsed node being inspected or rendered
      */
     private function setName(\SimpleXMLElement $node): void
     {
@@ -40,8 +47,8 @@ final class Element
     
     /**
      * Gets tag name detected
-     * 
-     * @return string
+     *
+     * @return string Name identifying the selected entry
      */
     public function getName(): string
     {
@@ -50,8 +57,8 @@ final class Element
 
     /**
      * Detects tag attributes
-     * 
-     * @param \SimpleXMLElement $node
+     *
+     * @param \SimpleXMLElement $node Parsed node being inspected or rendered
      */
     private function setAttributes(\SimpleXMLElement $node): void
     {
@@ -62,8 +69,8 @@ final class Element
     
     /**
      * Gets tag attributes detected
-     * 
-     * @return array<string,string>
+     *
+     * @return array<string,string> Attributes indexed by their source names
      */
     public function getAttributes(): array
     {
@@ -72,8 +79,8 @@ final class Element
 
     /**
      * Recursively detects tag children
-     * 
-     * @param \SimpleXMLElement $node
+     *
+     * @param \SimpleXMLElement $node Parsed node being inspected or rendered
      */
     private function setChildren(\SimpleXMLElement $node): void
     {
@@ -84,9 +91,8 @@ final class Element
     
     /**
      * Gets tag children detected as lists by child tag name
-     * 
-     * 
-     * @return array<string,Element[]>
+     *
+     * @return array<string,Element[]> Child nodes in their source order
      */
     public function getChildren(): array
     {

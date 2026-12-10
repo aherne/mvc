@@ -13,14 +13,19 @@ use Lucinda\MVC\Response\Transformer\Transformer;
  */
 final class EventScheduler
 {
+    /**
+     * Listener class names grouped by lifecycle event
+     */
     private array $events = [];
 
     /**
      * Schedules an event
-     * 
-     * @param EventType $eventType
-     * @param string $className
-     * @return void
+     *
+     * @param EventType $eventType Lifecycle stage whose registered listeners
+     * are selected
+     * @param string $className Fully qualified class name selected for
+     * reflection or generation
+     * @return void No return value
      * @throws ConfigurationException If event doesn't pass validation checks
      */
     public function add(EventType $eventType, string $className): void
@@ -34,9 +39,11 @@ final class EventScheduler
 
     /**
      * Validates event before adding
-     * 
-     * @param EventType $eventType
-     * @param string $className
+     *
+     * @param EventType $eventType Lifecycle stage whose registered listeners
+     * are selected
+     * @param string $className Fully qualified class name selected for
+     * reflection or generation
      * @return ?string Error message if any
      */
     private function validate(EventType $eventType, string $className): ?string
@@ -69,9 +76,11 @@ final class EventScheduler
 
     /**
      * Gets event listeners scheduled
-     * 
-     * @param EventType $eventType
-     * @return string[]
+     *
+     * @param EventType $eventType Lifecycle stage whose registered listeners
+     * are selected
+     * @return string[] Value selected by the supplied key, or the
+     * operation-specific fallback
      */
     public function get(EventType $eventType): array
     {

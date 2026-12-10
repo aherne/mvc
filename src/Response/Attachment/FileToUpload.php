@@ -9,6 +9,9 @@ use Lucinda\MVC\Exceptions\Response\Attachment\Exception;
  */
 final class FileToUpload
 {
+    /**
+     * Filesystem path used to open the selected file
+     */
     private string $filePath;
 
     /**
@@ -36,8 +39,8 @@ final class FileToUpload
 
     /**
      * Gets file's mime type
-     * 
-     * @return string
+     *
+     * @return string MIME media type reported for the selected representation
      */
     public function getMimeType(): string
     {
@@ -46,8 +49,8 @@ final class FileToUpload
 
     /**
      * Gets attachment's file name
-     * 
-     * @return string
+     *
+     * @return string Base file name exposed by the downloaded attachment
      */
     public function getSimpleName(): string
     {
@@ -56,8 +59,9 @@ final class FileToUpload
 
     /**
      * Gets attachment's file size
-     * 
+     *
      * @throws Exception If file size couldn't be retrieved.
+     * @return int Expected size measured in bytes
      */
     public function getSize(): int
     {

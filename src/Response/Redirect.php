@@ -12,15 +12,25 @@ use Lucinda\MVC\Response;
 class Redirect implements Response
 {
     const SUPPORTED_STATUSES = [301, 302, 303, 304, 307, 308];
+    /**
+     * Outcome or HTTP status selected for the response
+     */
     private HttpStatus $status;
+    /**
+     * Redirect destination or resource location
+     */
     private string $location;
+    /**
+     * Whether the redirect response disables downstream caching
+     */
     private bool $preventCaching = false;
 
     /**
      * Sets URL to redirect to
      *
-     * @param string $location
-     * @param HttpStatus $status
+     * @param string $location Redirect destination or resource location
+     * @param HttpStatus $status Outcome or HTTP status selected for the
+     * response
      * @throws Exception If not supported http statuses are used
      */
     public function __construct(string $location, HttpStatus $status = HttpStatus::FOUND)
@@ -35,8 +45,8 @@ class Redirect implements Response
     /**
      * Sets whether browsers should prevent caching redirection
      *
-     * @param  bool $flag
-     * @return void
+     * @param bool $flag Whether the selected option is enabled
+     * @return void No return value
      */
     public function setPreventCaching(bool $flag): void
     {

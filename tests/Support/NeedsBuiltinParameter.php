@@ -2,9 +2,21 @@
 
 namespace Test\Lucinda\MVC\Support;
 
+/**
+ * Exercises rejection of an unresolved built-in constructor parameter
+ */
 final class NeedsBuiltinParameter
 {
-    public function __construct(public string $value)
+    /**
+     * Initializes the needs builtin parameter fixture and its retained inputs
+     *
+     * @param string $value Controlled value supplied by this test fixture
+     */
+    public function __construct(
+        /**
+         * Controlled value supplied by this test fixture
+         */
+        public string $value)
     {
     }
 }

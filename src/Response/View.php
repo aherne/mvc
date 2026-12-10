@@ -7,17 +7,23 @@ namespace Lucinda\MVC\Response;
  */
 final class View
 {
+    /**
+     * File or stream selected for this operation
+     */
     private string $file = "";
     /**
+     * Application view values indexed by variable name for template rendering
+     *
      * @var array<int|string,mixed>
      */
     private array $data = [];
 
     /**
      * Constructs view
-     * 
-     * @param array $data
-     * @param ?string $file
+     *
+     * @param array $data Application view values indexed by variable name for
+     * template rendering
+     * @param ?string $file File or stream selected for this operation
      */
     public function __construct(array $data, ?string $file = null)
     {
@@ -30,7 +36,7 @@ final class View
     /**
      * Sets path to template that will be the foundation of view
      *
-     * @param string $path
+     * @param string $path Filesystem path inspected or loaded by this operation
      */
     public function setFile(string $path): void
     {
@@ -40,7 +46,7 @@ final class View
     /**
      * Gets path to template that will be the foundation of view
      *
-     * @return string
+     * @return string File or stream selected for this operation
      */
     public function getFile(): string
     {
@@ -49,8 +55,9 @@ final class View
     
     /**
      * Set data that will be bound to template or will become the view itself
-     * 
-     * @param array $data
+     *
+     * @param array $data Application view values indexed by variable name for
+     * template rendering
      */
     public function setData(array $data): void
     {
@@ -60,7 +67,8 @@ final class View
     /**
      * Gets data that will be bound to template or will become the view itself.
      *
-     * @return array<int|string,mixed>
+     * @return array<int | string, mixed> Application view values indexed by
+     * variable name for template rendering
      */
     public function getData(): array
     {

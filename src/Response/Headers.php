@@ -10,15 +10,17 @@ use Lucinda\MVC\Exceptions\Response\Exception;
 final class Headers
 {
     /**
+     * Header values indexed by name
+     *
      * @var array<string,string|array>
      */
     private array $headers = [];
 
     /**
      * Adds header to collection
-     * 
-     * @param string $key
-     * @param string|array $value
+     *
+     * @param string $key Lookup key used to select the stored entry
+     * @param string|array $value Value associated with the selected entry
      * @throws Exception If multi-headers are attempted, but they are empty
      */
     public function add(string $key, string|array $value): void
@@ -31,8 +33,9 @@ final class Headers
 
     /**
      * Gets values in collection
-     * 
-     * @return array<string,string|array>
+     *
+     * @return array<string, string | array> Value selected by the supplied key,
+     * or the operation-specific fallback
      */
     public function get(): array
     {

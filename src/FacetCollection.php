@@ -9,12 +9,19 @@ use Lucinda\MVC\Exceptions\FacetException;
  */
 final class FacetCollection
 {
+    /**
+     * Published facet instances indexed by explicit identifier
+     */
     private array $facets = [];
 
     /**
      * Adds facet to collection
-     * 
+     *
      * @param string $key Unique identifier
+     * @param Facet $facet Facet instance published under its type or an
+     * explicit alias
+     * @throws FacetException If add cannot complete with the supplied
+     * dependencies
      */
     public function add(string $key, Facet $facet): void {
         if (isset($this->facets[$key])) {
@@ -25,8 +32,11 @@ final class FacetCollection
 
     /**
      * Gets all facets in collection
-     * 
-     * @return array<string,Facet>
+     *
+     * @return array<string, Facet> Published facet instances indexed by
+     * explicit identifier
+     * @throws FacetException If get all cannot complete with the supplied
+     * dependencies
      */
     public function getAll(): array {
         if (empty($this->facets)) {

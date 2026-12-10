@@ -13,7 +13,13 @@ use Lucinda\MVC\Response\Transformer\Headers as HttpHeadersTransformer;
  */
 final class Http extends Basic
 {
+    /**
+     * Outcome or HTTP status selected for the response
+     */
     private ?HttpStatus $status = null;
+    /**
+     * Header values indexed by name
+     */
     private Headers $headers;
 
     /**
@@ -27,7 +33,10 @@ final class Http extends Basic
     /**
      * Sets HTTP response status by its numeric code.
      *
-     * @param HttpStatus $status
+     * @param HttpStatus $status Outcome or HTTP status selected for the
+     * response
+     * @throws Exception If set status cannot complete with the supplied
+     * dependencies
      */
     public function setStatus(HttpStatus $status): void
     {
@@ -44,9 +53,9 @@ final class Http extends Basic
     /**
      * Sets response header
      *
-     * @param string $key
-     * @param string|string[] $value
-     * @return void
+     * @param string $key Lookup key used to select the stored entry
+     * @param string|string[] $value Value associated with the selected entry
+     * @return void No return value
      */
     public function setHeader(string $key, string|array $value): void
     {
@@ -56,6 +65,8 @@ final class Http extends Basic
     
     /**
      * Commits response to client.
+     *
+     * @throws Exception If run cannot complete with the supplied dependencies
      */
     public function run(): void
     {
@@ -76,8 +87,8 @@ final class Http extends Basic
 
     /**
      * Sends response body back to caller
-     * 
-     * @param string $body
+     *
+     * @param string $body Response body emitted to the caller
      */
     protected function emit(string $body): void
     {

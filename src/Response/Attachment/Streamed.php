@@ -11,17 +11,33 @@ use Lucinda\MVC\Response;
  */
 final class Streamed implements Response
 {
+    /**
+     * Verified file metadata used while delivering the attachment
+     */
     private FileToUpload $fileToUpload;
+    /**
+     * Filesystem path used to open the selected file
+     */
     private string $filePath;
+    /**
+     * Whether the temporary file is removed after delivery
+     */
     private bool $cleanupAfter;
+    /**
+     * Maximum bytes emitted per streamed chunk
+     */
     private int $chunkSize;
 
     /**
-     * Sets up the class with file about to be outputted and whether or not to delete it afterwards
+     * Sets up the class with file about to be outputted and whether or not to
+     * delete it afterwards
      *
-     * @param string $filePath
-     * @param bool $cleanupAfter
-     * @param int $chunkSize
+     * @param string $filePath Filesystem path used to open the selected file
+     * @param bool $cleanupAfter Whether the temporary file is removed after
+     * delivery
+     * @param int $chunkSize Maximum bytes emitted per streamed chunk
+     * @throws Exception If   construct cannot complete with the supplied
+     * dependencies
      */
     public function __construct(string $filePath, bool $cleanupAfter, int $chunkSize = 8192)
     {
@@ -38,7 +54,8 @@ final class Streamed implements Response
     /**
      * Executes streamed attachment logic
      *
-     * @return void
+     * @return void No return value
+     * @throws Exception If run cannot complete with the supplied dependencies
      */
     public function run(): void
     {

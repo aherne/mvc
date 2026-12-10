@@ -11,8 +11,8 @@ interface Headers extends Transformer
 {
     /**
      * Gets extra headers to add
-     * 
-     * @return HttpHeaders
+     *
+     * @return HttpHeaders Additional response headers indexed by header name
      */
     function getExtraHeaders(): HttpHeaders;
 }
