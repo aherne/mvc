@@ -18,23 +18,8 @@ use Test\Lucinda\MVC\Support\NeedsDemoFacet;
 use Test\Lucinda\MVC\Support\NeedsMissingFacet;
 use Test\Lucinda\MVC\Support\NoDependencies;
 
-/**
- * Exercises Lucinda\MVC\ReflectionInjector through its test cases
- *
- * Public test methods return assertions for their named scenarios. Retained
- * fixture objects are shared only within this test-class instance.
- */
 class ReflectionInjectorTest
 {
-    /**
-     * Checks reflection injector create behavior
-     *
-     * Covers: builtin parameter should fail; must be a class/interface type;
-     * missing facet should fail; Facet not available.
-     *
-     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
-     * outcomes of this scenario
-     */
     public function create()
     {
         $results = [];

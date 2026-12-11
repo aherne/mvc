@@ -7,22 +7,10 @@ use Lucinda\UnitTest\Validator\Arrays;
 use Lucinda\UnitTest\Validator\Objects;
 use Lucinda\UnitTest\Validator\Strings;
 
-/**
- * Exercises Lucinda\MVC\XmlReader\Element through its test cases
- *
- * Public test methods return assertions for their named scenarios. Retained
- * fixture objects are shared only within this test-class instance.
- */
 class ElementTest
 {
-    /**
-     * Parsed element whose attributes and children are being processed
-     */
     private Element $element;
 
-    /**
-     * Initializes the element test case fixture and its retained inputs
-     */
     public function __construct()
     {
         $this->element = new Element(
@@ -30,23 +18,11 @@ class ElementTest
         );
     }
 
-    /**
-     * Checks element get name behavior
-     *
-     * @return \Lucinda\UnitTest\Result Assertion result for the observed API
-     * behavior
-     */
     public function getName()
     {
         return new Strings($this->element->getName())->assertEquals("root");
     }
 
-    /**
-     * Checks element get attributes behavior
-     *
-     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
-     * outcomes of this scenario
-     */
     public function getAttributes()
     {
         return [
@@ -55,12 +31,6 @@ class ElementTest
         ];
     }
 
-    /**
-     * Checks element get children behavior
-     *
-     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
-     * outcomes of this scenario
-     */
     public function getChildren()
     {
         $children = $this->element->getChildren();

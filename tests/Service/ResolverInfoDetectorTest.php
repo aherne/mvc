@@ -8,23 +8,11 @@ use Test\Lucinda\MVC\Support\DemoApplication;
 use Test\Lucinda\MVC\Support\DemoRequestValidator;
 use Test\Lucinda\MVC\Support\DemoViewResolver;
 
-/**
- * Exercises Lucinda\MVC\Service\ResolverInfoDetector through its test cases
- *
- * Public test methods return assertions for their named scenarios. Retained
- * fixture objects are shared only within this test-class instance.
- */
 class ResolverInfoDetectorTest
 {
-    /**
-     * Checks resolver info detector get resolver behavior
-     *
-     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
-     * outcomes of this scenario
-     */
     public function getResolver()
     {
-        $application = new DemoApplication(dirname(__DIR__)."/fixtures/root.xml");
+        $application = new DemoApplication(dirname(__DIR__, 2) . '/tests_config/fixtures/root.xml');
         $detector = new ResolverInfoDetector($application, new DemoRequestValidator("index", "json"));
         $resolver = $detector->getResolver();
 

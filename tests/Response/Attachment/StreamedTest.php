@@ -6,20 +6,8 @@ use Lucinda\UnitTest\Validator\Files;
 use Lucinda\UnitTest\Validator\Strings;
 use Test\Lucinda\MVC\Support\TestHelper;
 
-/**
- * Exercises Lucinda\MVC\Response\Attachment\Streamed through its test cases
- *
- * Public test methods return assertions for their named scenarios. Retained
- * fixture objects are shared only within this test-class instance.
- */
 class StreamedTest
 {
-    /**
-     * Checks streamed run behavior
-     *
-     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
-     * outcomes of this scenario
-     */
     public function run()
     {
         $file = TestHelper::createTempFile("abcdef");

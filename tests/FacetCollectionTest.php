@@ -9,20 +9,8 @@ use Lucinda\UnitTest\Validator\Objects;
 use Lucinda\UnitTest\Validator\Strings;
 use Test\Lucinda\MVC\Support\DemoFacet;
 
-/**
- * Exercises Lucinda\MVC\FacetCollection through its test cases
- *
- * Public test methods return assertions for their named scenarios. Retained
- * fixture objects are shared only within this test-class instance.
- */
 class FacetCollectionTest
 {
-    /**
-     * Checks facet collection add behavior
-     *
-     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
-     * outcomes of this scenario
-     */
     public function add()
     {
         $collection = new FacetCollection();
@@ -36,14 +24,6 @@ class FacetCollectionTest
         ];
     }
 
-    /**
-     * Checks facet collection get all behavior
-     *
-     * Covers: empty collection should fail; cannot be empty.
-     *
-     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
-     * outcomes of this scenario
-     */
     public function getAll()
     {
         $results = [];

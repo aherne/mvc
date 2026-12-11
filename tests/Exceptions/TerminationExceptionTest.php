@@ -9,22 +9,8 @@ use Lucinda\UnitTest\Validator\Booleans;
 use Lucinda\UnitTest\Validator\Strings;
 use Test\Lucinda\MVC\Support\DemoResponse;
 
-/**
- * Exercises Lucinda\MVC\Exceptions\TerminationException through its test cases
- *
- * Public test methods return assertions for their named scenarios. Retained
- * fixture objects are shared only within this test-class instance.
- */
 class TerminationExceptionTest
 {
-    /**
-     * Checks termination exception get response behavior
-     *
-     * Covers: basic response should fail; should not be terminated abruptly.
-     *
-     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
-     * outcomes of this scenario
-     */
     public function getResponse()
     {
         $results = [];

@@ -9,36 +9,17 @@ use Lucinda\UnitTest\Validator\Arrays;
 use Lucinda\UnitTest\Validator\Strings;
 use Test\Lucinda\MVC\Support\TestHelper;
 
-/**
- * Exercises Lucinda\MVC\Response\ByStatus through its test cases
- *
- * Public test methods return assertions for their named scenarios. Retained
- * fixture objects are shared only within this test-class instance.
- */
 class ByStatusTest
 {
-    /**
-     * Checks by status set header behavior
-     *
-     * @return \Lucinda\UnitTest\Result Assertion result for the observed API
-     * behavior
-     */
     public function setHeader()
     {
         $response = new ByStatus(HttpStatus::BAD_REQUEST);
         $response->setHeader("X-Test", "value");
         $reflection = new \ReflectionProperty($response, "headers");
-        /** @var Headers $headers */
         $headers = $reflection->getValue($response);
         return new Arrays($headers->get())->assertContainsKey("X-Test");
     }
 
-    /**
-     * Checks by status set body behavior
-     *
-     * @return \Lucinda\UnitTest\Result Assertion result for the observed API
-     * behavior
-     */
     public function setBody()
     {
         $response = new ByStatus(HttpStatus::BAD_REQUEST);
@@ -47,12 +28,6 @@ class ByStatusTest
         return new Strings((string) $reflection->getValue($response))->assertEquals("hello");
     }
 
-    /**
-     * Checks by status run behavior
-     *
-     * @return list<\Lucinda\UnitTest\Result> Assertions reporting the observed
-     * outcomes of this scenario
-     */
     public function run()
     {
         $result = TestHelper::runPhp(

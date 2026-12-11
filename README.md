@@ -1,21 +1,28 @@
-# Abstract MVC API
+# Lucinda Abstract MVC
 
-`lucinda/abstract_mvc` is a small PHP 8.1+ library that defines the shared contracts and infrastructure for Lucinda MVC frameworks.
+Lucinda Abstract MVC supplies shared MVC contracts and infrastructure for HTTP,
+console and error-handling runtimes.
 
-The current package is centered on:
+Its goals are to:
 
-- XML-driven application metadata
-- route and resolver discovery
-- constructor injection through facets
-- event listener scheduling
-- reusable response implementations for HTTP, console, redirects, and file downloads
+- load application, route and resolver metadata from XML;
+- inject typed facets into application constructors;
+- schedule lifecycle listeners and represent responses consistently.
 
-The previous README described an older API shape. This version maps the documentation to the classes that currently exist in [`src`](./src).
+It supplies the building blocks; a host runtime owns request detection and
+front-controller execution.
+
+## Basic input and output
+
+![Shared MVC building blocks.](docs/diagrams/readme-flow.svg)
+
+The host supplies XML metadata and registered facets. Shared application,
+injection and response objects support the host runtime; this package does not
+supply a standalone front controller.
 
 ## Table of Contents
 
 - [What This Package Owns](#what-this-package-owns)
-- [Suggested README Structure](#suggested-readme-structure)
 - [Installation](#installation)
 - [Core Flow](#core-flow)
 - [XML Configuration](#xml-configuration)
@@ -27,7 +34,8 @@ The previous README described an older API shape. This version maps the document
 
 ## What This Package Owns
 
-This package is not a full front controller by itself. It provides the building blocks a higher-level MVC runtime can compose:
+This package is not a full front controller by itself. It provides the building
+blocks a higher-level MVC runtime can compose:
 
 - [`Application`](./src/Application.php): loads XML configuration and exposes application, route, and resolver metadata
 - [`RequestValidator`](./src/RequestValidator.php): reports the final route and response format selected by the host framework
@@ -43,18 +51,6 @@ This package is not a full front controller by itself. It provides the building 
   - [`EventScheduler`](./src/EventScheduler.php)
   - listener contracts under [`src/EventListener`](./src/EventListener)
 - response contracts and implementations under [`src/Response`](./src/Response)
-
-## Suggested README Structure
-
-For this library, the most maintainable structure is:
-
-1. Explain the package boundary first.
-2. Show the runtime flow in 5-6 steps.
-3. Document the XML schema with one valid example.
-4. Group the API by responsibility instead of listing every class alphabetically.
-5. Keep tests and implementation notes at the end.
-
-That is the structure used below, because it matches how someone will actually integrate the package.
 
 ## Installation
 
@@ -80,7 +76,8 @@ A host MVC framework typically uses this package in the following order:
 
 ## XML Configuration
 
-`Application` requires a root XML file whose top-level tags reference separate files. This is enforced by [`XmlReader`](./src/XmlReader.php).
+`Application` requires a root XML file whose top-level tags reference separate
+files. This is enforced by [`XmlReader`](./src/XmlReader.php).
 
 ### Root File
 
@@ -174,7 +171,8 @@ Each route is validated by [`RouteInfo`](./src/XmlTags/RouteInfo.php):
 - [`Controller\ViewAware`](./src/Controller/ViewAware.php): `run(): Response\View`
 - [`Controller\ViewUnaware`](./src/Controller/ViewUnaware.php): `run(): void`
 
-Use `ViewAware` when controller execution should produce view data. Use `ViewUnaware` when the controller only performs side effects.
+Use `ViewAware` when controller execution should produce view data. Use
+`ViewUnaware` when the controller only performs side effects.
 
 ### Request validation
 
@@ -192,7 +190,8 @@ The package uses explicit constructor injection via facets:
 - [`FacetCollection`](./src/FacetCollection.php): batch container returned by multi-faceted listeners
 - [`ReflectionInjector`](./src/ReflectionInjector.php): creates objects and resolves constructor dependencies from the registry
 
-Important constraints enforced by [`ReflectionInjector`](./src/ReflectionInjector.php):
+Important constraints enforced by
+[`ReflectionInjector`](./src/ReflectionInjector.php):
 
 - constructor parameters must be class or interface types
 - builtin constructor types are rejected
@@ -224,7 +223,8 @@ Rules enforced by [`EventScheduler`](./src/EventScheduler.php):
 
 ## Responses
 
-All response implementations implement [`Response`](./src/Response.php), which extends [`Runnable`](./src/Runnable.php).
+All response implementations implement [`Response`](./src/Response.php), which
+extends [`Runnable`](./src/Runnable.php).
 
 ### View and resolver contracts
 
@@ -277,14 +277,19 @@ The package also includes small orchestration services:
   - the validated route
   - the optional `View` returned by a controller
 
-`ViewDetector` throws a configuration error if a view is needed but `views_folder` or `views_extension` is missing, or if the resolved template file does not exist.
+`ViewDetector` throws a configuration error if a view is needed but
+`views_folder` or `views_extension` is missing, or if the resolved template file
+does not exist.
 
 ## Exceptions
+
+All package exceptions live under `Lucinda\MVC\Exceptions`.
 
 Main exception types exposed by the package:
 
 - [`ConfigurationException`](./src/Exceptions/ConfigurationException.php): invalid class wiring or invalid runtime configuration
 - [`FacetException`](./src/Exceptions/FacetException.php): invalid facet registration or injection
+- [`InstantiationException`](./src/Exceptions/InstantiationException.php): configured class construction failed
 - [`TerminationException`](./src/Exceptions/TerminationException.php): termination marker exception
 - [`XmlReader\Exception`](./src/Exceptions/XmlReader/Exception.php): invalid XML structure or missing XML files
 - [`Response\Exception`](./src/Exceptions/Response/Exception.php): invalid response composition
@@ -292,13 +297,13 @@ Main exception types exposed by the package:
 
 ## Testing
 
-Tests live under [`tests`](./tests) and are executed via [`lucinda/unit-testing`](https://packagist.org/packages/lucinda/unit-testing).
+Tests live under [`tests`](./tests) and are executed via
+[`lucinda/unit-testing`](https://packagist.org/packages/lucinda/unit-testing).
 
 Useful files:
 
 - [`test.php`](./test.php): local test runner entry point
-- [`unit-tests.xml`](./unit-tests.xml): unit test configuration
-- [`TESTING_GUIDELINES.md`](./TESTING_GUIDELINES.md): project-specific testing notes
+- [`tests_config/unit-tests.xml`](tests_config/unit-tests.xml): unit test configuration
 
 Run tests after installing dev dependencies:
 
@@ -306,3 +311,11 @@ Run tests after installing dev dependencies:
 composer install
 php test.php
 ```
+
+## Test layout
+
+`tests/` mirrors `src/` and contains test classes without docblocks. Documented
+helpers and shared bases live in `tests_support/`. Their Composer namespace is
+`Test\Lucinda\MVC\Support`. Static fixtures and runner configuration live in
+`tests_config/`. Except for `test.php`, keep test assets and generated output in
+these three folders.
