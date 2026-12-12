@@ -2,6 +2,8 @@
 
 namespace Test\Lucinda\MVC\Support;
 
+use Lucinda\MVC\Exceptions\ConfigurationException;
+
 /**
  * Owns private files and subprocess helpers used by the package dispatch tests
  */
@@ -13,14 +15,26 @@ final class TestHelper
      * @return array{status:int, output:string} Ordered values assembled by this
      * test helper
      * @param string $code PHP source executed in the isolated test subprocess
+     * @throws ConfigurationException If Composer's loader cannot be located
      */
     public static function runPhp(string $code): array
     {
+        $directory = __DIR__;
+        while (!is_file($directory . '/vendor/autoload.php')) {
+            $parent = dirname($directory);
+            if ($parent === $directory) {
+                throw new ConfigurationException(
+                    'Composer autoloader not found'
+                );
+            }
+            $directory = $parent;
+        }
+        $autoload = $directory . '/vendor/autoload.php';
         $file = tempnam(sys_get_temp_dir(), "mvc_test_");
         file_put_contents(
             $file,
             "<?php\nrequire " . var_export(
-                (new \Test\Lucinda\UnitTest\Support\AutoloadLocator(__DIR__))->getPath(),
+                $autoload,
                 true
             ) . ";\n" . $code
         );
