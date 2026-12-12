@@ -18,6 +18,6 @@ final class DemoViewResolver implements ViewResolver
      */
     public function resolve(View $view): string
     {
-        return $view->getFile().":".json_encode($view->getData());
+        return $view->getFile() . ":" . json_encode($view->getData());
     }
 }

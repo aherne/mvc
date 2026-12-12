@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\XmlTags;
 
 use Lucinda\MVC\Facet;
@@ -30,7 +31,7 @@ class ApplicationInfo extends XmlElementInfo implements Facet
      * Application version declared by configuration
      */
     protected string $version;
-     
+
     /**
      * Reads <application> XML tag
      *
@@ -42,9 +43,9 @@ class ApplicationInfo extends XmlElementInfo implements Facet
         $attributes = $element->getAttributes();
         $this->setDefaultFormat($attributes);
         $this->setDefaultRoute($attributes);
-        $this->viewsFolder = $attributes["views_folder"]??"";
-        $this->viewsExtension = $attributes["views_extension"]??"";
-        $this->version = $attributes["version"]??"";
+        $this->viewsFolder = $attributes["views_folder"] ?? "";
+        $this->viewsExtension = $attributes["views_extension"] ?? "";
+        $this->version = $attributes["version"] ?? "";
     }
 
     /**
@@ -57,11 +58,13 @@ class ApplicationInfo extends XmlElementInfo implements Facet
     protected function setDefaultFormat(array $attributes): void
     {
         if (empty($attributes["default_format"])) {
-            throw new Exception("Attribute 'default_format' is mandatory for 'application' tag");
+            throw new Exception(
+                "Attribute 'default_format' is mandatory for 'application' tag"
+            );
         }
         $this->defaultFormat = $attributes["default_format"];
     }
-    
+
     /**
      * Gets default response display format
      *
@@ -82,11 +85,13 @@ class ApplicationInfo extends XmlElementInfo implements Facet
     protected function setDefaultRoute(array $attributes): void
     {
         if (empty($attributes["default_route"])) {
-            throw new Exception("Attribute 'default_route' is mandatory for 'application' tag");
+            throw new Exception(
+                "Attribute 'default_route' is mandatory for 'application' tag"
+            );
         }
         $this->defaultRoute = $attributes["default_route"];
     }
-    
+
     /**
      * Gets default route id
      *
@@ -125,6 +130,5 @@ class ApplicationInfo extends XmlElementInfo implements Facet
     public function getVersion(): string
     {
         return $this->version;
-    }    
+    }
 }
-

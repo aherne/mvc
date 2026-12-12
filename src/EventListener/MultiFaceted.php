@@ -15,5 +15,5 @@ interface MultiFaceted extends EventListener
      *
      * @return FacetCollection Resolved run produced by this multi faceted
      */
-    function run(): FacetCollection;
+    public function run(): FacetCollection;
 }

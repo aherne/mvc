@@ -1,4 +1,5 @@
 <?php
+
 require("src/Application/Format.php");
 require("src/Application/Route.php");
 require("src/Application.php");

@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\XmlTagsLists;
 
 use Lucinda\MVC\XmlReader\Element;
@@ -25,7 +26,10 @@ final class ResolversList extends TagsLists implements XmlList
         $output = [];
         $list = $element->getChildren();
         if (empty($list["resolver"])) {
-            throw new Exception("At least one 'resolver' tag is mandatory for 'resolvers' children");
+            throw new Exception(
+                "At least one 'resolver' tag is mandatory for " .
+                    "'resolvers' children"
+            );
         }
         $facetClass = $this->tagClass;
         foreach ($list["resolver"] as $info) {

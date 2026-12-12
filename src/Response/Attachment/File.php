@@ -3,7 +3,6 @@
 namespace Lucinda\MVC\Response\Attachment;
 
 use Lucinda\MVC\Exceptions\Response\Attachment\Exception;
-
 use Lucinda\MVC\Response;
 
 /**
@@ -39,7 +38,7 @@ final class File implements Response
         $this->cleanupAfter = $cleanupAfter;
     }
 
-    
+
     /**
      * Executes attachment logic
      *
@@ -48,19 +47,24 @@ final class File implements Response
      */
     public function run(): void
     {
-        header('Content-Type: '.$this->fileToUpload->getMimeType());
-        header('Content-Disposition: attachment; filename="' . $this->fileToUpload->getSimpleName() . '"');
-        header('Content-Length: '.$this->fileToUpload->getSize());
+        header('Content-Type: ' . $this->fileToUpload->getMimeType());
+        header(
+            'Content-Disposition: attachment; filename="'
+                . $this->fileToUpload->getSimpleName() . '"'
+        );
+        header('Content-Length: ' . $this->fileToUpload->getSize());
         try {
             $result = readfile($this->filePath);
             if ($result === false) {
-                throw new Exception("File could not be read: ".$this->filePath);
+                throw new Exception(
+                    "File could not be read: " . $this->filePath
+                );
             }
-        } finally {            
+        } finally {
             if ($this->cleanupAfter) {
                 $this->fileToUpload->cleanup();
             }
-        }        
+        }
         exit;
     }
 }

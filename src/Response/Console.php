@@ -30,7 +30,7 @@ final class Console extends Basic
         $this->exitCode = $exitCode;
         $this->stream = $stream;
     }
-    
+
     /**
      * Gets exit code set
      *

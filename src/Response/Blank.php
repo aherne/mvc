@@ -3,7 +3,6 @@
 namespace Lucinda\MVC\Response;
 
 use Lucinda\MVC\Exceptions\Response\Exception;
-
 use Lucinda\MVC\Response;
 
 /**
@@ -11,7 +10,7 @@ use Lucinda\MVC\Response;
  */
 final class Blank implements Response
 {
-    const SUPPORTED_STATUSES = [204, 205, 304];
+    public const SUPPORTED_STATUSES = [204, 205, 304];
     /**
      * Outcome or HTTP status selected for the response
      */
@@ -20,7 +19,7 @@ final class Blank implements Response
      * Header values indexed by name
      */
     protected Headers $headers;
-    
+
     /**
      * Saves http status received
      *
@@ -32,9 +31,9 @@ final class Blank implements Response
     {
         if (!in_array($status->value, self::SUPPORTED_STATUSES)) {
             throw new Exception(
-                "Only these HTTP statuses are supported here: ".
+                "Only these HTTP statuses are supported here: " .
                 implode(",", self::SUPPORTED_STATUSES)
-                );
+            );
         }
         $this->status = $status;
         $this->headers = new Headers();

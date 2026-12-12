@@ -17,13 +17,19 @@ class TerminationExceptionTest
         $response = new DemoResponse();
         $exception = new TerminationException($response);
 
-        $results[] = (new Booleans($exception->getResponse() === $response))->assertTrue();
+        $results[] = (new Booleans(
+            $exception->getResponse() === $response
+        ))->assertTrue();
 
         try {
             new TerminationException(new Console());
-            $results[] = (new Strings(""))->assertNotEmpty("basic response should fail");
+            $results[] = (new Strings(
+                ""
+            ))->assertNotEmpty("basic response should fail");
         } catch (ConfigurationException $e) {
-            $results[] = (new Strings($e->getMessage()))->assertContains("should not be terminated abruptly");
+            $results[] = (new Strings(
+                $e->getMessage()
+            ))->assertContains("should not be terminated abruptly");
         }
 
         return $results;

@@ -14,10 +14,9 @@ class ResolversListTest
     {
         $element = new Element(
             simplexml_load_string(
-                '<resolvers>
-                    <resolver format="json" class="Test\Lucinda\MVC\Support\DemoViewResolver"/>
-                    <resolver format="html" class="Test\Lucinda\MVC\Support\DemoViewResolver"/>
-                </resolvers>'
+                file_get_contents(
+                    __DIR__ . '/../../tests_config/inline-fixtures/resolvers.xml'
+                )
             )
         );
 
@@ -26,7 +25,9 @@ class ResolversListTest
         return [
             (new Arrays($results))->assertSize(2),
             (new Arrays($results))->assertContainsKey("json"),
-            (new Objects($results["json"]))->assertInstanceOf(ResolverInfo::class)
+            (new Objects(
+                $results["json"]
+            ))->assertInstanceOf(ResolverInfo::class)
         ];
     }
 }

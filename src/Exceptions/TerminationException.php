@@ -3,7 +3,6 @@
 namespace Lucinda\MVC\Exceptions;
 
 use Lucinda\MVC\Response;
-
 use Lucinda\MVC\Response\Basic;
 
 /**
@@ -24,9 +23,12 @@ final class TerminationException extends \RuntimeException
      * @throws ConfigurationException If required settings or dependencies are
      * missing or invalid
      */
-    public function __construct(Response $response) {
+    public function __construct(Response $response)
+    {
         if ($response instanceof Basic) {
-            throw new ConfigurationException("Basic responses should not be terminated abruptly!");
+            throw new ConfigurationException(
+                "Basic responses should not be terminated abruptly!"
+            );
         }
         $this->response = $response;
     }

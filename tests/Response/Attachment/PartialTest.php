@@ -12,8 +12,8 @@ class PartialTest
     {
         $file = TestHelper::createTempFile("abcdef");
         $result = TestHelper::runPhp(
-            '$response = new \Lucinda\MVC\Response\Attachment\Partial('.
-            var_export($file, true).', "bytes=1-3", true);'.
+            '$response = new \Lucinda\MVC\Response\Attachment\Partial(' .
+            var_export($file, true) . ', "bytes=1-3", true);' .
             '$response->run();'
         );
 

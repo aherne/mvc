@@ -3,7 +3,6 @@
 namespace Lucinda\MVC\Response;
 
 use Lucinda\MVC\Exceptions\Response\Exception;
-
 use Lucinda\MVC\Response;
 use Lucinda\MVC\Response\Attachment\Partial;
 
@@ -24,7 +23,6 @@ final class ByStatus implements Response
      * Response body emitted to the caller
      */
     private ?string $body = null;
-
     /**
      * Sets HTTP status of response
      *
@@ -36,11 +34,20 @@ final class ByStatus implements Response
     public function __construct(HttpStatus $status)
     {
         if (in_array($status->value, Blank::SUPPORTED_STATUSES)) {
-            throw new Exception("For ".$status->value." http status use this class: ".Blank::class);
-        } else if (in_array($status->value, Partial::SUPPORTED_STATUSES)) {
-            throw new Exception("For ".$status->value." http status use this class: ".Partial::class);
-        } else if (in_array($status->value, Redirect::SUPPORTED_STATUSES)) {
-            throw new Exception("For ".$status->value." http status use this class: ".Redirect::class);
+            throw new Exception(
+                "For " . $status->value . " http status use this class: "
+                    . Blank::class
+            );
+        } elseif (in_array($status->value, Partial::SUPPORTED_STATUSES)) {
+            throw new Exception(
+                "For " . $status->value . " http status use this class: "
+                    . Partial::class
+            );
+        } elseif (in_array($status->value, Redirect::SUPPORTED_STATUSES)) {
+            throw new Exception(
+                "For " . $status->value . " http status use this class: "
+                    . Redirect::class
+            );
         }
         $this->status = $status;
         $this->headers = new Headers();
@@ -75,7 +82,7 @@ final class ByStatus implements Response
     {
         http_response_code($this->status->value);
         $this->headers->send();
-        if ($this->body!==null) {
+        if ($this->body !== null) {
             echo $this->body;
         }
         exit;

@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\XmlTags;
 
 use Lucinda\MVC\XmlReader\Element;

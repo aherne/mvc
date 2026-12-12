@@ -3,7 +3,6 @@
 namespace Lucinda\MVC\Response\Attachment;
 
 use Lucinda\MVC\Exceptions\Response\Attachment\Exception;
-
 use Lucinda\MVC\Response;
 
 /**
@@ -11,7 +10,7 @@ use Lucinda\MVC\Response;
  */
 final class Partial implements Response
 {
-    const SUPPORTED_STATUSES = [206, 416];
+    public const SUPPORTED_STATUSES = [206, 416];
     /**
      * Verified file metadata used while delivering the attachment
      */
@@ -40,10 +39,13 @@ final class Partial implements Response
      * @throws Exception If   construct cannot complete with the supplied
      * dependencies
      */
-    public function __construct(string $filePath, string $range, bool $cleanupAfter)
-    {
+    public function __construct(
+        string $filePath,
+        string $range,
+        bool $cleanupAfter
+    ) {
         if (!preg_match('/^bytes=\d*-\d*$/', trim($range))) {
-            throw new Exception("Invalid range header: ".$range);
+            throw new Exception("Invalid range header: " . $range);
         }
 
         $this->fileToUpload = new FileToUpload($filePath);
@@ -72,12 +74,14 @@ final class Partial implements Response
 
         $handle = fopen($this->filePath, 'rb');
         if ($handle === false) {
-            throw new Exception("File could not be opened: ".$this->filePath);
+            throw new Exception("File could not be opened: " . $this->filePath);
         }
 
         try {
             if (fseek($handle, $start) !== 0) {
-                throw new Exception("File could not be seeked: ".$this->filePath);
+                throw new Exception(
+                    "File could not be seeked: " . $this->filePath
+                );
             }
 
             $remaining = $length;
@@ -86,7 +90,9 @@ final class Partial implements Response
             while ($remaining > 0 && !feof($handle)) {
                 $buffer = fread($handle, min($chunkSize, $remaining));
                 if ($buffer === false) {
-                    throw new Exception("File could not be partially read: ".$this->filePath);
+                    throw new Exception(
+                        "File could not be partially read: " . $this->filePath
+                    );
                 }
 
                 $written = strlen($buffer);
@@ -171,7 +177,7 @@ final class Partial implements Response
     private function sendUnsatisfiableRange(int $fileSize): void
     {
         http_response_code(416);
-        header('Content-Range: bytes */'.$fileSize);
+        header('Content-Range: bytes */' . $fileSize);
         exit;
     }
 
@@ -185,13 +191,20 @@ final class Partial implements Response
      * @param int $fileSize Total file size measured in bytes
      * @return void No return value
      */
-    private function sendPartialContent(int $start, int $end, int $length, int $fileSize): void
-    {
+    private function sendPartialContent(
+        int $start,
+        int $end,
+        int $length,
+        int $fileSize
+    ): void {
         http_response_code(206);
-        header('Content-Type: '.$this->fileToUpload->getMimeType());
-        header('Content-Disposition: attachment; filename="' . $this->fileToUpload->getSimpleName() . '"');
+        header('Content-Type: ' . $this->fileToUpload->getMimeType());
+        header(
+            'Content-Disposition: attachment; filename="'
+                . $this->fileToUpload->getSimpleName() . '"'
+        );
         header('Accept-Ranges: bytes');
-        header('Content-Range: bytes '.$start.'-'.$end.'/'.$fileSize);
-        header('Content-Length: '.$length);
+        header('Content-Range: bytes ' . $start . '-' . $end . '/' . $fileSize);
+        header('Content-Length: ' . $length);
     }
 }

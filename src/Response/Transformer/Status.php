@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\Response\Transformer;
 
 use Lucinda\MVC\Response\HttpStatus;
@@ -14,5 +15,5 @@ interface Status extends Transformer
      * @return HttpStatus HTTP response status code selected for this route or
      * response
      */
-    function getHttpStatus(): HttpStatus;
+    public function getHttpStatus(): HttpStatus;
 }

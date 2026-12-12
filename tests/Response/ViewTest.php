@@ -17,7 +17,9 @@ class ViewTest
 
     public function getFile()
     {
-        return new Strings((new View([], "index"))->getFile())->assertEquals("index");
+        return new Strings(
+            (new View([], "index"))->getFile()
+        )->assertEquals("index");
     }
 
     public function setData()
@@ -29,7 +31,9 @@ class ViewTest
 
     public function getData()
     {
-        return new Arrays((new View(["test1" => "me1", "test2" => "me2"], "index"))->getData())->assertEquals(
+        return new Arrays(
+            (new View(["test1" => "me1", "test2" => "me2"], "index"))->getData()
+        )->assertEquals(
             ["test1" => "me1", "test2" => "me2"]
         );
     }

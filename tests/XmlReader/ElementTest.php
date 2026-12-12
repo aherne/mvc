@@ -14,7 +14,10 @@ class ElementTest
     public function __construct()
     {
         $this->element = new Element(
-            simplexml_load_string('<root id="123"><child name="first"/><child name="second"/></root>')
+            simplexml_load_string(
+                '<root id="123"><child name="first"/><child ' .
+                    'name="second"/></root>'
+            )
         );
     }
 
@@ -26,8 +29,12 @@ class ElementTest
     public function getAttributes()
     {
         return [
-            (new Arrays($this->element->getAttributes()))->assertContainsKey("id"),
-            (new Strings($this->element->getAttributes()["id"]))->assertEquals("123")
+            (new Arrays(
+                $this->element->getAttributes()
+            ))->assertContainsKey("id"),
+            (new Strings(
+                $this->element->getAttributes()["id"]
+            ))->assertEquals("123")
         ];
     }
 
@@ -37,7 +44,9 @@ class ElementTest
         return [
             (new Arrays($children))->assertContainsKey("child"),
             (new Arrays($children["child"]))->assertSize(2),
-            (new Objects($children["child"][0]))->assertInstanceOf(Element::class)
+            (new Objects(
+                $children["child"][0]
+            ))->assertInstanceOf(Element::class)
         ];
     }
 }

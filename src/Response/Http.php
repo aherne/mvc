@@ -3,7 +3,6 @@
 namespace Lucinda\MVC\Response;
 
 use Lucinda\MVC\Exceptions\Response\Exception;
-
 use Lucinda\MVC\Response\Attachment\Partial;
 use Lucinda\MVC\Response\Transformer\Status as HttpStatusTransformer;
 use Lucinda\MVC\Response\Transformer\Headers as HttpHeadersTransformer;
@@ -41,11 +40,20 @@ final class Http extends Basic
     public function setStatus(HttpStatus $status): void
     {
         if (in_array($status->value, Blank::SUPPORTED_STATUSES)) {
-            throw new Exception("For ".$status->value." http status use this class: ".Blank::class);
-        } else if (in_array($status->value, Partial::SUPPORTED_STATUSES)) {
-            throw new Exception("For ".$status->value." http status use this class: ".Partial::class);
-        } else if (in_array($status->value, Redirect::SUPPORTED_STATUSES)) {
-            throw new Exception("For ".$status->value." http status use this class: ".Redirect::class);
+            throw new Exception(
+                "For " . $status->value . " http status use this class: "
+                    . Blank::class
+            );
+        } elseif (in_array($status->value, Partial::SUPPORTED_STATUSES)) {
+            throw new Exception(
+                "For " . $status->value . " http status use this class: "
+                    . Partial::class
+            );
+        } elseif (in_array($status->value, Redirect::SUPPORTED_STATUSES)) {
+            throw new Exception(
+                "For " . $status->value . " http status use this class: "
+                    . Redirect::class
+            );
         }
         $this->status = $status;
     }
@@ -62,7 +70,7 @@ final class Http extends Basic
         $this->headers->add($key, $value);
     }
 
-    
+
     /**
      * Commits response to client.
      *
@@ -75,10 +83,10 @@ final class Http extends Basic
             throw new Exception("Headers were sent already!");
         }
 
-        if ($this->status!==null) {
+        if ($this->status !== null) {
             http_response_code($this->status->value);
         }
-        
+
         $this->headers->send();
 
         // displays body

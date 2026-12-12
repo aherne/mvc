@@ -22,23 +22,23 @@ abstract class Application
      * Parsed application defaults shared with route and resolver validation
      */
     protected ApplicationInfo $applicationInfo;
-    
+
     /**
      * Route definitions indexed by their configured identifiers
      *
      * @var array<string,RouteInfo>
      */
-    protected array $routes=array();
+    protected array $routes = array();
     /**
      * Resolver definitions indexed by output format
      *
      * @var array<string,ResolverInfo>
      */
-    protected array $formats=array();
-    
+    protected array $formats = array();
+
     /**
      * Constructs object
-     * 
+     *
      * @param string $xmlFilePath File path to the root XML file
      */
     public function __construct(string $xmlFilePath)
@@ -47,9 +47,8 @@ abstract class Application
         $this->setApplicationInfo();
         $this->setResolvers();
         $this->setRoutes();
-        
     }
-    
+
     /**
      * Sets information about application based on contents of "application" XML
      * tag
@@ -58,9 +57,11 @@ abstract class Application
      */
     protected function setApplicationInfo(): void
     {
-        $this->applicationInfo = new ApplicationInfo($this->reader->getTag("application"));
+        $this->applicationInfo = new ApplicationInfo(
+            $this->reader->getTag("application")
+        );
     }
-    
+
     /**
      * Gets information about application
      *
@@ -71,7 +72,7 @@ abstract class Application
     {
         return $this->applicationInfo;
     }
-    
+
 
     /**
      * Sets view resolvers info based on contents of "resolvers" XML tag
@@ -93,7 +94,7 @@ abstract class Application
      */
     public function getResolvers(string $format): ?ResolverInfo
     {
-        return $this->formats[$format]??null;
+        return $this->formats[$format] ?? null;
     }
 
     /**
@@ -116,6 +117,6 @@ abstract class Application
      */
     public function getRoutes(string $id): ?RouteInfo
     {
-        return $this->routes[$id]??null;
+        return $this->routes[$id] ?? null;
     }
 }

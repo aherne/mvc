@@ -20,7 +20,7 @@ class ResolverInfo extends XmlElementInfo
      * Fully qualified view resolver class selected for this format
      */
     protected string $viewResolverClass;
-    
+
     /**
      * Reads <resolver> XML tag
      *
@@ -33,7 +33,7 @@ class ResolverInfo extends XmlElementInfo
         $this->setFormat($attributes);
         $this->setViewResolver($attributes);
     }
-    
+
     /**
      * Sets content format
      *
@@ -44,11 +44,13 @@ class ResolverInfo extends XmlElementInfo
     protected function setFormat(array $attributes): void
     {
         if (empty($attributes["format"])) {
-            throw new Exception("Attribute 'format' is mandatory for 'resolver' tag");
+            throw new Exception(
+                "Attribute 'format' is mandatory for 'resolver' tag"
+            );
         }
         $this->format = $attributes["format"];
     }
-    
+
     /**
      * Gets content format
      *
@@ -59,7 +61,7 @@ class ResolverInfo extends XmlElementInfo
     {
         return $this->format;
     }
-    
+
     /**
      * Sets content format
      *
@@ -70,14 +72,18 @@ class ResolverInfo extends XmlElementInfo
     protected function setViewResolver(array $attributes): void
     {
         if (empty($attributes["class"])) {
-            throw new Exception("Attribute 'class' is mandatory for 'resolver' tag");
+            throw new Exception(
+                "Attribute 'class' is mandatory for 'resolver' tag"
+            );
         }
         if (!is_subclass_of($attributes["class"], Resolver::class)) {
-            throw new ConfigurationException($attributes["class"]." must be child of ".Resolver::class);
+            throw new ConfigurationException(
+                $attributes["class"] . " must be child of " . Resolver::class
+            );
         }
         $this->viewResolverClass = $attributes["class"];
     }
-    
+
     /**
      * Gets view resolver class name
      *

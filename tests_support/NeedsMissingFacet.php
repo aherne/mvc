@@ -17,7 +17,7 @@ final class NeedsMissingFacet
         /**
          * Facet instance published under its type or an explicit alias
          */
-        public DemoFacet $facet)
-    {
+        public DemoFacet $facet
+    ) {
     }
 }

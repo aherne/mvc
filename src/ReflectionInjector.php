@@ -16,7 +16,7 @@ final class ReflectionInjector
      * Facet registry supplying constructor dependencies
      */
     private FacetRegistry $facets;
-    
+
     /**
      * Initializes injector with registry
      *
@@ -27,7 +27,7 @@ final class ReflectionInjector
     {
         $this->facets = $facets;
     }
-    
+
     /**
      * Creates an instance and hydrates it with facets
      *
@@ -47,30 +47,32 @@ final class ReflectionInjector
             );
         }
         $ctor = $rc->getConstructor();
-        
+
         if (!$ctor || $ctor->getNumberOfParameters() === 0) {
             return $rc->newInstance();
         }
-        
+
         $args = [];
         foreach ($ctor->getParameters() as $p) {
             $t = $p->getType();
             if (!$t instanceof \ReflectionNamedType || $t->isBuiltin()) {
                 throw new ConfigurationException(
-                    "Constructor param must be a class/interface type: {$classToInstance}::\$".$p->getName()
+                    "Constructor param must be a class/interface type: {$classToInstance}::\$"
+                        . $p->getName()
                 );
             }
-            
+
             $typeName = $t->getName();
             if (!$this->facets->has($typeName)) {
                 throw new FacetException(
-                    "Facet not available for {$classToInstance}::\$".$p->getName()." ($typeName)"
+                    "Facet not available for {$classToInstance}::\$"
+                        . $p->getName() . " ($typeName)"
                 );
             }
-            
+
             $args[] = $this->facets->get($typeName);
         }
-        
+
         return $rc->newInstanceArgs($args);
     }
 }

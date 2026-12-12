@@ -3,7 +3,6 @@
 namespace Lucinda\MVC\Response\Attachment;
 
 use Lucinda\MVC\Exceptions\Response\Attachment\Exception;
-
 use Lucinda\MVC\Response;
 
 /**
@@ -39,8 +38,11 @@ final class Streamed implements Response
      * @throws Exception If   construct cannot complete with the supplied
      * dependencies
      */
-    public function __construct(string $filePath, bool $cleanupAfter, int $chunkSize = 8192)
-    {
+    public function __construct(
+        string $filePath,
+        bool $cleanupAfter,
+        int $chunkSize = 8192
+    ) {
         if ($chunkSize < 1) {
             throw new Exception("Chunk size must be greater than zero");
         }
@@ -59,20 +61,25 @@ final class Streamed implements Response
      */
     public function run(): void
     {
-        header('Content-Type: '.$this->fileToUpload->getMimeType());
-        header('Content-Disposition: attachment; filename="' . $this->fileToUpload->getSimpleName() . '"');
+        header('Content-Type: ' . $this->fileToUpload->getMimeType());
+        header(
+            'Content-Disposition: attachment; filename="'
+                . $this->fileToUpload->getSimpleName() . '"'
+        );
         header('Accept-Ranges: none');
 
         $handle = fopen($this->filePath, 'rb');
         if ($handle === false) {
-            throw new Exception("File could not be opened: ".$this->filePath);
+            throw new Exception("File could not be opened: " . $this->filePath);
         }
 
         try {
             while (!feof($handle)) {
                 $buffer = fread($handle, $this->chunkSize);
                 if ($buffer === false) {
-                    throw new Exception("File could not be streamed: ".$this->filePath);
+                    throw new Exception(
+                        "File could not be streamed: " . $this->filePath
+                    );
                 }
 
                 echo $buffer;

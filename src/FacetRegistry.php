@@ -15,7 +15,7 @@ final class FacetRegistry
      * @var array<class-string, object>
      */
     private array $facets = [];
-    
+
     /**
      * Puts facet in collection
      *
@@ -28,11 +28,13 @@ final class FacetRegistry
     public function put(Facet $facet): void
     {
         if (isset($this->facets[$facet::class])) {
-            throw new FacetException("Facet can only be injected once: ".$facet::class);
+            throw new FacetException(
+                "Facet can only be injected once: " . $facet::class
+            );
         }
         $this->facets[$facet::class] = $facet;
     }
-    
+
     /**
      * Puts facet in collection by id
      *
@@ -45,11 +47,11 @@ final class FacetRegistry
     public function putAs(string $id, Facet $facet): void
     {
         if (isset($this->facets[$id])) {
-            throw new FacetException("Facet can only be injected once: ".$id);
+            throw new FacetException("Facet can only be injected once: " . $id);
         }
         $this->facets[$id] = $facet; // for interface aliases
     }
-    
+
     /**
      * Attempts to get facet by its unique identifier (class name or id)
      *
@@ -61,7 +63,7 @@ final class FacetRegistry
     {
         return $this->facets[$type];
     }
-    
+
     /**
      * Checks if facet already exists in collection
      *

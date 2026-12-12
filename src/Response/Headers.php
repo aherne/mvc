@@ -47,15 +47,14 @@ final class Headers
      */
     public function send(): void
     {
-        foreach ($this->headers as $name=>$value) {
+        foreach ($this->headers as $name => $value) {
             if (is_array($value)) {
                 foreach ($value as $item) {
-                    header($name.": ".$item);
+                    header($name . ": " . $item);
                 }
             } else {
-                header($name.": ".$value);
+                header($name . ": " . $value);
             }
         }
     }
 }
-

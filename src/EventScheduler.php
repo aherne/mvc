@@ -3,7 +3,6 @@
 namespace Lucinda\MVC;
 
 use Lucinda\MVC\Exceptions\ConfigurationException;
-
 use Lucinda\MVC\EventListener\Faceted;
 use Lucinda\MVC\EventListener\MultiFaceted;
 use Lucinda\MVC\Response\Transformer\Transformer;
@@ -49,26 +48,37 @@ final class EventScheduler
     private function validate(EventType $eventType, string $className): ?string
     {
         if (!class_exists($className)) {
-            return "Class must exist: ".$className;
+            return "Class must exist: " . $className;
         }
 
         if (!is_subclass_of($className, EventListener::class)) {
-            return $className." must be a child of: ".EventListener::class;
+            return $className . " must be a child of: " . EventListener::class;
         }
 
         if (
-            ($eventType == EventType::RESPONSE || $eventType == EventType::END) && 
-            (is_subclass_of($className, Faceted::class) || is_subclass_of($className, MultiFaceted::class))
+            ($eventType == EventType::RESPONSE
+                || $eventType == EventType::END)
+            && (is_subclass_of(
+                $className,
+                Faceted::class
+            )
+            || is_subclass_of($className, MultiFaceted::class))
         ) {
             return "Response/End event listeners must not be faceted";
         }
 
-        if ($eventType == EventType::RESPONSE && !is_subclass_of($className, Transformer::class)) {
-            return "Response event listeners must implement a ".Transformer::class;
+        if (
+            $eventType == EventType::RESPONSE && !is_subclass_of(
+                $className,
+                Transformer::class
+            )
+        ) {
+            return "Response event listeners must implement a "
+                . Transformer::class;
         }
 
         if (isset($this->events[$eventType->value][$className])) {
-            return "Event already registered: ".$className;
+            return "Event already registered: " . $className;
         }
 
         return null;
@@ -84,6 +94,6 @@ final class EventScheduler
      */
     public function get(EventType $eventType): array
     {
-        return $this->events[$eventType->value]??[];
+        return $this->events[$eventType->value] ?? [];
     }
 }

@@ -20,7 +20,8 @@ class RedirectTest
     public function run()
     {
         $result = TestHelper::runPhp(
-            '(new \Lucinda\MVC\Response\Redirect("https://www.google.com"))->run();'
+            '(new \Lucinda\MVC\Response\Redirect("https://www.g' .
+                'oogle.com"))->run();'
         );
 
         return [

@@ -16,7 +16,7 @@ final class FileToUpload
 
     /**
      * Bootstraps the file verification process
-     * 
+     *
      * @param string $filePath Absolute location of file on disk
      */
     public function __construct(string $filePath)
@@ -27,13 +27,19 @@ final class FileToUpload
 
     /**
      * Verifies file for existance and readability
-     * 
+     *
      * @throws Exception If validation fails
      */
     private function verify(): void
     {
-        if (!file_exists($this->filePath) || !is_file($this->filePath) || !is_readable($this->filePath)) {
-            throw new Exception("File doesn't exist or it's not readable: ".$this->filePath);
+        if (
+            !file_exists(
+                $this->filePath
+            ) || !is_file($this->filePath) || !is_readable($this->filePath)
+        ) {
+            throw new Exception(
+                "File doesn't exist or it's not readable: " . $this->filePath
+            );
         }
     }
 
@@ -67,11 +73,13 @@ final class FileToUpload
     {
         $fileSize = filesize($this->filePath);
         if ($fileSize === false) {
-            throw new Exception("File size could not be determined: ".$this->filePath);
+            throw new Exception(
+                "File size could not be determined: " . $this->filePath
+            );
         }
         return $fileSize;
     }
-    
+
     /**
      * Deletes attachment file from disk (it was a temp file)
      */

@@ -1,0 +1,4 @@
+<routes>
+                    <route id="index" controller="Test\Lucinda\MVC\Support\DemoViewAwareController" view="home" format="json"/>
+                    <route id="users" controller="Test\Lucinda\MVC\Support\DemoViewUnawareController" format="json"/>
+                </routes>

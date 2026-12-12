@@ -56,7 +56,10 @@ class HttpTest
     public function resolve()
     {
         $response = new Http();
-        $response->resolve(new View(["name" => "John"], "home"), new DemoViewResolver());
+        $response->resolve(
+            new View(["name" => "John"], "home"),
+            new DemoViewResolver()
+        );
         ob_start();
         $response->run();
         $output = ob_get_clean();

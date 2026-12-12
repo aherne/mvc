@@ -28,7 +28,7 @@ final class View
     public function __construct(array $data, ?string $file = null)
     {
         $this->setData($data);
-        if ($file!==null) {
+        if ($file !== null) {
             $this->setFile($file);
         }
     }
@@ -52,7 +52,7 @@ final class View
     {
         return $this->file;
     }
-    
+
     /**
      * Set data that will be bound to template or will become the view itself
      *

@@ -25,14 +25,17 @@ class ByStatusTest
         $response = new ByStatus(HttpStatus::BAD_REQUEST);
         $response->setBody("hello");
         $reflection = new \ReflectionProperty($response, "body");
-        return new Strings((string) $reflection->getValue($response))->assertEquals("hello");
+        return new Strings(
+            (string) $reflection->getValue($response)
+        )->assertEquals("hello");
     }
 
     public function run()
     {
         $result = TestHelper::runPhp(
-            '$response = new \Lucinda\MVC\Response\ByStatus(\Lucinda\MVC\Response\HttpStatus::BAD_REQUEST);'.
-            '$response->setBody("hello");'.
+            '$response = new \Lucinda\MVC\Response\ByStatus(\Lu' .
+                'cinda\MVC\Response\HttpStatus::BAD_REQUEST);' .
+            '$response->setBody("hello");' .
             '$response->run();'
         );
 

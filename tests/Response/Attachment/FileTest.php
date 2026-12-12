@@ -12,7 +12,11 @@ class FileTest
     {
         $file = TestHelper::createTempFile("abcdef");
         $result = TestHelper::runPhp(
-            '$response = new \Lucinda\MVC\Response\Attachment\File('.var_export($file, true).', true);'.
+            '$response = new \Lucinda\MVC\Response\Attachment\F' .
+                'ile(' . var_export(
+                    $file,
+                    true
+                ) . ', true);' .
             '$response->run();'
         );
 

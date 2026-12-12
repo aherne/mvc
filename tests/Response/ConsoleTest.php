@@ -12,7 +12,9 @@ class ConsoleTest
 {
     public function getExitCode()
     {
-        return new Strings((string) (new Console(7))->getExitCode())->assertEquals("7");
+        return new Strings(
+            (string) (new Console(7))->getExitCode()
+        )->assertEquals("7");
     }
 
     public function setBody()
@@ -29,10 +31,15 @@ class ConsoleTest
     {
         $stream = fopen("php://temp", "w+");
         $response = new Console(0, $stream);
-        $response->resolve(new View(["name" => "John"], "home"), new DemoViewResolver());
+        $response->resolve(
+            new View(["name" => "John"], "home"),
+            new DemoViewResolver()
+        );
         $response->run();
         rewind($stream);
-        return new Strings(stream_get_contents($stream))->assertContains("home:");
+        return new Strings(
+            stream_get_contents($stream)
+        )->assertContains("home:");
     }
 
     public function transformBody()

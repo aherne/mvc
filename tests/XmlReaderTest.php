@@ -12,7 +12,9 @@ class XmlReaderTest
 {
     public function getTag()
     {
-        $reader = new XmlReader(dirname(__DIR__) . '/tests_config/fixtures/root.xml');
+        $reader = new XmlReader(
+            dirname(__DIR__) . '/tests_config/fixtures/root.xml'
+        );
         $tag = $reader->getTag("application");
 
         return [
@@ -23,7 +25,9 @@ class XmlReaderTest
 
     public function hasTag()
     {
-        $reader = new XmlReader(dirname(__DIR__) . '/tests_config/fixtures/root.xml');
+        $reader = new XmlReader(
+            dirname(__DIR__) . '/tests_config/fixtures/root.xml'
+        );
         return [
             (new Booleans($reader->hasTag("application")))->assertTrue(),
             (new Booleans($reader->hasTag("missing")))->assertFalse()

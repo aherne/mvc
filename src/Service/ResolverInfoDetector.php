@@ -17,7 +17,7 @@ final class ResolverInfoDetector
      * View resolver used to convert the view into response text
      */
     private ResolverInfo $resolver;
-    
+
     /**
      * Bootstraps the binding process
      *
@@ -29,8 +29,7 @@ final class ResolverInfoDetector
     public function __construct(
         Application $application,
         RequestValidator $validatedRequest
-    )
-    {
+    ) {
         $this->setResolver($application, $validatedRequest);
     }
 
@@ -46,11 +45,12 @@ final class ResolverInfoDetector
     private function setResolver(
         Application $application,
         RequestValidator $validatedRequest
-    ): void
-    {
+    ): void {
         $resolver = $application->getResolvers($validatedRequest->getFormat());
         if ($resolver === null) {
-            throw new ConfigurationException("Resolver not set for: ".$validatedRequest->getFormat());
+            throw new ConfigurationException(
+                "Resolver not set for: " . $validatedRequest->getFormat()
+            );
         }
         $this->resolver = $resolver;
     }

@@ -15,5 +15,5 @@ interface Faceted extends EventListener
      *
      * @return Facet Resolved run produced by this faceted
      */
-    function run(): Facet;
+    public function run(): Facet;
 }

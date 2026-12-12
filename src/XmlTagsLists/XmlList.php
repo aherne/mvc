@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\XmlTagsLists;
 
 use Lucinda\MVC\XmlReader\Element;
@@ -17,5 +18,5 @@ interface XmlList
      * @return array<string, XmlElementInfo> Ordered values assembled by this
      * xml list
      */
-    function convert(Element $element): array;
+    public function convert(Element $element): array;
 }

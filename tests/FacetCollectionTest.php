@@ -30,9 +30,13 @@ class FacetCollectionTest
 
         try {
             (new FacetCollection())->getAll();
-            $results[] = (new Strings(""))->assertNotEmpty("empty collection should fail");
+            $results[] = (new Strings(
+                ""
+            ))->assertNotEmpty("empty collection should fail");
         } catch (FacetException $e) {
-            $results[] = (new Strings($e->getMessage()))->assertContains("cannot be empty");
+            $results[] = (new Strings(
+                $e->getMessage()
+            ))->assertContains("cannot be empty");
         }
 
         $collection = new FacetCollection();

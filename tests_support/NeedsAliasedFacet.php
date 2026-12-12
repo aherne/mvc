@@ -17,7 +17,7 @@ final class NeedsAliasedFacet
         /**
          * Facet instance published under its type or an explicit alias
          */
-        public DemoFacetAlias $facet)
-    {
+        public DemoFacetAlias $facet
+    ) {
     }
 }

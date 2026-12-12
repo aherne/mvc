@@ -16,7 +16,9 @@ class RouteInfoTest
         $this->object = new RouteInfo(
             new Element(
                 simplexml_load_string(
-                    '<route id="index" controller="Test\Lucinda\MVC\Support\DemoViewAwareController" view="home" format="json"/>'
+                    '<route id="index" controller="Test\Lucinda\MVC\Sup' .
+                        'port\DemoViewAwareController" view="home" ' .
+                        'format="json"/>'
                 )
             )
         );
@@ -29,7 +31,9 @@ class RouteInfoTest
 
     public function getController()
     {
-        return new Strings($this->object->getController())->assertEquals(DemoViewAwareController::class);
+        return new Strings(
+            $this->object->getController()
+        )->assertEquals(DemoViewAwareController::class);
     }
 
     public function getView()

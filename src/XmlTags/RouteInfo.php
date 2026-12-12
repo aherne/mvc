@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\XmlTags;
 
 use Lucinda\MVC\Exceptions\ConfigurationException;
@@ -28,7 +29,7 @@ class RouteInfo extends XmlElementInfo
      * Resolver format identifier
      */
     protected string $format;
-    
+
     /**
      * Reads <route> XML tag
      *
@@ -44,7 +45,9 @@ class RouteInfo extends XmlElementInfo
         $this->setController($attributes);
         $this->setView($attributes);
         if (!$this->controller && !$this->view) {
-            throw new Exception("Attribute 'controller' or 'view' is mandatory for 'route' tag");
+            throw new Exception(
+                "Attribute 'controller' or 'view' is mandatory for 'route' tag"
+            );
         }
     }
 
@@ -62,7 +65,7 @@ class RouteInfo extends XmlElementInfo
         }
         $this->id = $attributes["id"];
     }
-    
+
     /**
      * Gets route unique identifier (eg: url)
      *
@@ -85,16 +88,18 @@ class RouteInfo extends XmlElementInfo
         if (empty($attributes["controller"])) {
             return;
         }
-        if (!(
-            is_subclass_of($attributes["controller"], ViewAware::class) || 
+        if (
+            !(
+            is_subclass_of($attributes["controller"], ViewAware::class) ||
             is_subclass_of($attributes["controller"], ViewUnaware::class)
             )
         ) {
             throw new ConfigurationException(
-                $attributes["controller"]." must be a child of ".ViewAware::class." or ".ViewUnaware::class
+                $attributes["controller"] . " must be a child of "
+                    . ViewAware::class . " or " . ViewUnaware::class
             );
         }
-        $this->controller = $attributes["controller"]??"";
+        $this->controller = $attributes["controller"] ?? "";
     }
 
     /**
@@ -116,7 +121,7 @@ class RouteInfo extends XmlElementInfo
      */
     protected function setView(array $attributes): void
     {
-        $this->view = $attributes["view"]??"";
+        $this->view = $attributes["view"] ?? "";
     }
 
     /**
@@ -137,7 +142,7 @@ class RouteInfo extends XmlElementInfo
      */
     protected function setFormat(array $attributes): void
     {
-        $this->format = $attributes["format"]??"";
+        $this->format = $attributes["format"] ?? "";
     }
 
     /**

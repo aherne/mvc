@@ -20,13 +20,19 @@ class FacetRegistryTest
         $facet = new DemoFacet();
         $registry->put($facet);
 
-        $results[] = (new Objects($registry->get(DemoFacet::class)))->assertInstanceOf(DemoFacet::class);
+        $results[] = (new Objects(
+            $registry->get(DemoFacet::class)
+        ))->assertInstanceOf(DemoFacet::class);
 
         try {
             $registry->put(new DemoFacet());
-            $results[] = (new Strings(""))->assertNotEmpty("duplicate facet should fail");
+            $results[] = (new Strings(
+                ""
+            ))->assertNotEmpty("duplicate facet should fail");
         } catch (FacetException $e) {
-            $results[] = (new Strings($e->getMessage()))->assertContains("only be injected once");
+            $results[] = (new Strings(
+                $e->getMessage()
+            ))->assertContains("only be injected once");
         }
 
         return $results;
@@ -39,13 +45,19 @@ class FacetRegistryTest
         $facet = new DemoAliasedFacet();
         $registry->putAs(DemoFacetAlias::class, $facet);
 
-        $results[] = (new Objects($registry->get(DemoFacetAlias::class)))->assertInstanceOf(DemoAliasedFacet::class);
+        $results[] = (new Objects(
+            $registry->get(DemoFacetAlias::class)
+        ))->assertInstanceOf(DemoAliasedFacet::class);
 
         try {
             $registry->putAs(DemoFacetAlias::class, new DemoAliasedFacet());
-            $results[] = (new Strings(""))->assertNotEmpty("duplicate alias should fail");
+            $results[] = (new Strings(
+                ""
+            ))->assertNotEmpty("duplicate alias should fail");
         } catch (FacetException $e) {
-            $results[] = (new Strings($e->getMessage()))->assertContains("only be injected once");
+            $results[] = (new Strings(
+                $e->getMessage()
+            ))->assertContains("only be injected once");
         }
 
         return $results;
@@ -56,7 +68,9 @@ class FacetRegistryTest
         $registry = new FacetRegistry();
         $facet = new DemoFacet();
         $registry->put($facet);
-        return new Booleans($registry->get(DemoFacet::class) === $facet)->assertTrue();
+        return new Booleans(
+            $registry->get(DemoFacet::class) === $facet
+        )->assertTrue();
     }
 
     public function has()

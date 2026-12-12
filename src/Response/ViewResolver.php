@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\Response;
 
 /**
@@ -12,5 +13,5 @@ interface ViewResolver extends Resolver
      * @param View $view View data and optional template selected for rendering
      * @return string Resolved resolve produced by this view resolver
      */
-    function resolve(View $view): string;
+    public function resolve(View $view): string;
 }

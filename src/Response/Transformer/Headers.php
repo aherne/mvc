@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\Response\Transformer;
 
 use Lucinda\MVC\Response\Headers as HttpHeaders;
@@ -14,5 +15,5 @@ interface Headers extends Transformer
      *
      * @return HttpHeaders Additional response headers indexed by header name
      */
-    function getExtraHeaders(): HttpHeaders;
+    public function getExtraHeaders(): HttpHeaders;
 }

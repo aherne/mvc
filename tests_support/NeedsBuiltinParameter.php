@@ -16,7 +16,7 @@ final class NeedsBuiltinParameter
         /**
          * Controlled value supplied by this test fixture
          */
-        public string $value)
-    {
+        public string $value
+    ) {
     }
 }

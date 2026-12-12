@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC;
 
 use Lucinda\MVC\XmlReader\Element;
@@ -9,7 +10,6 @@ use Lucinda\MVC\Exceptions\XmlReader\Exception as XMLException;
  */
 final class XmlReader
 {
-
     /**
      * Parsed XML element retained while configuration is read
      */
@@ -30,7 +30,7 @@ final class XmlReader
     {
         $absolutePath = realpath($xmlFilePath);
         if ($absolutePath === false) {
-            throw new XMLException("XML file not found: ".$xmlFilePath);
+            throw new XMLException("XML file not found: " . $xmlFilePath);
         }
 
         $this->baseDirectory = dirname($absolutePath);
@@ -50,31 +50,38 @@ final class XmlReader
     {
         $xml = $this->simpleXMLElement->{$name};
         if (!$xml) {
-            throw new XMLException("Tag not found in XML: ".$name);
+            throw new XMLException("Tag not found in XML: " . $name);
         }
         $reference = (string) $xml["ref"];
         if (!$reference) {
-            throw new XMLException("It is mandatory for each root tag to reference a separate file: ".$name);
+            throw new XMLException(
+                "It is mandatory for each root tag to reference a " .
+                    "separate file: " . $name
+            );
         }
         $xmlFilePath = $this->baseDirectory
             . DIRECTORY_SEPARATOR
             . $reference;
-        $xmlFilePath = $xmlFilePath.".xml";
+        $xmlFilePath = $xmlFilePath . ".xml";
         if (!file_exists($xmlFilePath)) {
-            throw new XMLException("XML file not found: ".$xmlFilePath);
+            throw new XMLException("XML file not found: " . $xmlFilePath);
         }
         $subXML = simplexml_load_file($xmlFilePath);
         if (!$subXML) {
-            throw new XMLException("XML is unreadable or malformed: ".$xmlFilePath);
+            throw new XMLException(
+                "XML is unreadable or malformed: " . $xmlFilePath
+            );
         }
         $returningXML = $subXML->{$name};
         if (!$returningXML) {
-            throw new XMLException("Root element is missing in ".$xmlFilePath.": ".$name);
+            throw new XMLException(
+                "Root element is missing in " . $xmlFilePath . ": " . $name
+            );
         }
 
         return new Element($returningXML);
     }
-    
+
     /**
      * Checks if main XML has a tag
      *

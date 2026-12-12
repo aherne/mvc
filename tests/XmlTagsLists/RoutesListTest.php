@@ -14,10 +14,9 @@ class RoutesListTest
     {
         $element = new Element(
             simplexml_load_string(
-                '<routes>
-                    <route id="index" controller="Test\Lucinda\MVC\Support\DemoViewAwareController" view="home" format="json"/>
-                    <route id="users" controller="Test\Lucinda\MVC\Support\DemoViewUnawareController" format="json"/>
-                </routes>'
+                file_get_contents(
+                    __DIR__ . '/../../tests_config/inline-fixtures/routes.xml'
+                )
             )
         );
 

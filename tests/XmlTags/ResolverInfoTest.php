@@ -16,7 +16,9 @@ class ResolverInfoTest
         $this->object = new ResolverInfo(
             new Element(
                 simplexml_load_string(
-                    '<resolver format="json" class="Test\Lucinda\MVC\Support\DemoViewResolver"/>'
+                    '<resolver format="json" ' .
+                        'class="Test\Lucinda\MVC\Support\DemoViewResolver"/' .
+                        '>'
                 )
             )
         );
@@ -29,6 +31,8 @@ class ResolverInfoTest
 
     public function getViewResolver()
     {
-        return new Strings($this->object->getViewResolver())->assertEquals(DemoViewResolver::class);
+        return new Strings(
+            $this->object->getViewResolver()
+        )->assertEquals(DemoViewResolver::class);
     }
 }

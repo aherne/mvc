@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\XmlTagsLists;
 
 use Lucinda\MVC\XmlReader\Element;
@@ -25,7 +26,9 @@ final class RoutesList extends TagsLists implements XmlList
         $output = [];
         $list = $element->getChildren();
         if (empty($list["route"])) {
-            throw new Exception("At least one 'route' tag is mandatory for 'routes' children");
+            throw new Exception(
+                "At least one 'route' tag is mandatory for 'routes' children"
+            );
         }
         $facetClass = $this->tagClass;
         foreach ($list["route"] as $info) {

@@ -17,7 +17,7 @@ final class ViewDetector
      * View data and optional template selected for rendering
      */
     private ?View $view = null;
-    
+
     /**
      * Bootstraps the compilation process
      *
@@ -32,9 +32,12 @@ final class ViewDetector
         Application $application,
         RequestValidator $validatedRequest,
         ?View $filledView
-    )
-    {
-        $template = $this->getTemplate($application, $validatedRequest, $filledView);
+    ) {
+        $template = $this->getTemplate(
+            $application,
+            $validatedRequest,
+            $filledView
+        );
         if ($template === null && $filledView === null) {
             return;
         }
@@ -60,24 +63,27 @@ final class ViewDetector
         Application $application,
         RequestValidator $validatedRequest,
         ?View $filledView
-    ): ?string
-    {
+    ): ?string {
         $info = $application->getApplicationInfo();
         $viewsFolder = $info->getViewsFolder();
         $viewsExtension = $info->getViewsExtension();
-        $template = $filledView?->getFile()?:$application->getRoutes($validatedRequest->getRoute())->getView();
+        $template = $filledView?->getFile() ?: $application->getRoutes(
+            $validatedRequest->getRoute()
+        )->getView();
 
         $fullViewPath = null;
         if (!empty($template)) {
             if (empty($viewsFolder) || empty($viewsExtension)) {
                 throw new ConfigurationException(
-                    "If views are used, setting 'views_folder' attribute in 'application' tag is required"
+                    "If views are used, setting 'views_folder' " .
+                        "attribute in 'application' tag is required"
                 );
             }
-            $fullViewPath = $viewsFolder . DIRECTORY_SEPARATOR . $template . "." . $viewsExtension;
+            $fullViewPath = $viewsFolder . DIRECTORY_SEPARATOR . $template
+                . "." . $viewsExtension;
             if (!file_exists($fullViewPath)) {
                 throw new ConfigurationException(
-                    "View file doesn't exist: ". $fullViewPath
+                    "View file doesn't exist: " . $fullViewPath
                 );
             }
         }

@@ -23,9 +23,10 @@ final class FacetCollection
      * @throws FacetException If add cannot complete with the supplied
      * dependencies
      */
-    public function add(string $key, Facet $facet): void {
+    public function add(string $key, Facet $facet): void
+    {
         if (isset($this->facets[$key])) {
-            throw new FacetException("Facet already set for key: ".$key);
+            throw new FacetException("Facet already set for key: " . $key);
         }
         $this->facets[$key] = $facet;
     }
@@ -38,7 +39,8 @@ final class FacetCollection
      * @throws FacetException If get all cannot complete with the supplied
      * dependencies
      */
-    public function getAll(): array {
+    public function getAll(): array
+    {
         if (empty($this->facets)) {
             throw new FacetException("Facets collection cannot be empty!");
         }

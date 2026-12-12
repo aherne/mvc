@@ -12,8 +12,8 @@ class StreamedTest
     {
         $file = TestHelper::createTempFile("abcdef");
         $result = TestHelper::runPhp(
-            '$response = new \Lucinda\MVC\Response\Attachment\Streamed('.
-            var_export($file, true).', true, 2);'.
+            '$response = new \Lucinda\MVC\Response\Attachment\Streamed(' .
+            var_export($file, true) . ', true, 2);' .
             '$response->run();'
         );
 

@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\XmlReader;
 
 /**
@@ -15,13 +16,13 @@ final class Element
      *
      * @var array<string,string>
      */
-    private array $attributes=[];
+    private array $attributes = [];
     /**
      * Ordered child nodes belonging to the current container
      *
      * @var array<string,Element[]>
      */
-    private array $children=[];
+    private array $children = [];
 
     /**
      * Bootstraps the process.
@@ -34,7 +35,7 @@ final class Element
         $this->setAttributes($node);
         $this->setChildren($node);
     }
-    
+
     /**
      * Detects tag name
      *
@@ -44,7 +45,7 @@ final class Element
     {
         $this->name = $node->getName();
     }
-    
+
     /**
      * Gets tag name detected
      *
@@ -66,7 +67,7 @@ final class Element
             $this->attributes[(string) $k] = (string) $v;
         }
     }
-    
+
     /**
      * Gets tag attributes detected
      *
@@ -88,7 +89,7 @@ final class Element
             $this->children[$child->getName()][] = new Element($child);
         }
     }
-    
+
     /**
      * Gets tag children detected as lists by child tag name
      *

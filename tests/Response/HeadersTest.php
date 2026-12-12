@@ -19,7 +19,9 @@ class HeadersTest
     {
         $headers = new Headers();
         $headers->add("X-Test", ["one", "two"]);
-        return new Arrays($headers->get())->assertEquals(["X-Test" => ["one", "two"]]);
+        return new Arrays(
+            $headers->get()
+        )->assertEquals(["X-Test" => ["one", "two"]]);
     }
 
     public function send()

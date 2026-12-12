@@ -3,7 +3,6 @@
 namespace Lucinda\MVC\Response;
 
 use Lucinda\MVC\Exceptions\Response\Exception;
-
 use Lucinda\MVC\Response;
 use Lucinda\MVC\Response\Transformer\Body as BodyTransformer;
 
@@ -26,7 +25,7 @@ abstract class Basic implements Response
     {
         $this->body = $body;
     }
-    
+
     /**
      * Resolves view into response body
      *
@@ -38,12 +37,14 @@ abstract class Basic implements Response
      */
     public function resolve(View $view, ViewResolver $resolver): void
     {
-        if ($this->body!==null) {
-            throw new Exception("Response output stream has already been written to");
+        if ($this->body !== null) {
+            throw new Exception(
+                "Response output stream has already been written to"
+            );
         }
         $this->body = $resolver->resolve($view);
     }
-    
+
     /**
      * Applies transformation on response body without exposing the Response
      * object
@@ -55,8 +56,10 @@ abstract class Basic implements Response
      */
     public function transformBody(BodyTransformer $transformer): void
     {
-        if ($this->body===null) {
-            throw new Exception("Response output stream has not been written to");
+        if ($this->body === null) {
+            throw new Exception(
+                "Response output stream has not been written to"
+            );
         }
         $this->body = $transformer->transform($this->body);
     }
@@ -66,7 +69,7 @@ abstract class Basic implements Response
      */
     public function run(): void
     {
-        $this->emit($this->body??"");
+        $this->emit($this->body ?? "");
     }
 
     /**

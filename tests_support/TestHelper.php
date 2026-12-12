@@ -19,10 +19,17 @@ final class TestHelper
         $file = tempnam(sys_get_temp_dir(), "mvc_test_");
         file_put_contents(
             $file,
-            "<?php\nrequire ".var_export(dirname(__DIR__) . '/vendor/autoload.php', true).";\n".$code
+            "<?php\nrequire " . var_export(
+                (new \Test\Lucinda\UnitTest\Support\AutoloadLocator(__DIR__))->getPath(),
+                true
+            ) . ";\n" . $code
         );
 
-        exec(PHP_BINARY." ".escapeshellarg($file)." 2>&1", $output, $status);
+        exec(
+            PHP_BINARY . " " . escapeshellarg($file) . " 2>&1",
+            $output,
+            $status
+        );
         unlink($file);
 
         return [
@@ -38,11 +45,13 @@ final class TestHelper
      * @param string $extension Extension appended to the temporary fixture file
      * @return string Resolved create temp file produced by this test helper
      */
-    public static function createTempFile(string $contents, string $extension = "txt"): string
-    {
+    public static function createTempFile(
+        string $contents,
+        string $extension = "txt"
+    ): string {
         $file = tempnam(sys_get_temp_dir(), "mvc_file_");
         if ($extension !== "tmp") {
-            $target = $file.".".$extension;
+            $target = $file . "." . $extension;
             rename($file, $target);
             $file = $target;
         }

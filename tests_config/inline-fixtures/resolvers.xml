@@ -1,0 +1,4 @@
+<resolvers>
+                    <resolver format="json" class="Test\Lucinda\MVC\Support\DemoViewResolver"/>
+                    <resolver format="html" class="Test\Lucinda\MVC\Support\DemoViewResolver"/>
+                </resolvers>

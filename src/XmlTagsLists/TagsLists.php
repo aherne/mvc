@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\XmlTagsLists;
 
 use Lucinda\MVC\Exceptions\ConfigurationException;
@@ -25,8 +26,15 @@ abstract class TagsLists
     public function __construct(string $tagClass)
     {
         $expectedBaseClass = $this->getChildTagBaseClass();
-        if ($tagClass !== $expectedBaseClass && !is_subclass_of($tagClass, $expectedBaseClass)) {
-            throw new ConfigurationException($tagClass." must be a child of ".$expectedBaseClass);
+        if (
+            $tagClass !== $expectedBaseClass && !is_subclass_of(
+                $tagClass,
+                $expectedBaseClass
+            )
+        ) {
+            throw new ConfigurationException(
+                $tagClass . " must be a child of " . $expectedBaseClass
+            );
         }
         $this->tagClass = $tagClass;
     }

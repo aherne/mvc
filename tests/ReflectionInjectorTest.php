@@ -26,14 +26,18 @@ class ReflectionInjectorTest
 
         $registry = new FacetRegistry();
         $injector = new ReflectionInjector($registry);
-        $results[] = (new Objects($injector->create(NoDependencies::class)))->assertInstanceOf(NoDependencies::class);
+        $results[] = (new Objects(
+            $injector->create(NoDependencies::class)
+        ))->assertInstanceOf(NoDependencies::class);
 
         $registry = new FacetRegistry();
         $facet = new DemoFacet();
         $registry->put($facet);
         $injector = new ReflectionInjector($registry);
         $object = $injector->create(NeedsDemoFacet::class);
-        $results[] = (new Objects($object))->assertInstanceOf(NeedsDemoFacet::class);
+        $results[] = (new Objects(
+            $object
+        ))->assertInstanceOf(NeedsDemoFacet::class);
         $results[] = (new Booleans($object->facet === $facet))->assertTrue();
 
         $registry = new FacetRegistry();
@@ -41,20 +45,34 @@ class ReflectionInjectorTest
         $registry->putAs(DemoFacetAlias::class, $aliasedFacet);
         $injector = new ReflectionInjector($registry);
         $object = $injector->create(NeedsAliasedFacet::class);
-        $results[] = (new Booleans($object->facet === $aliasedFacet))->assertTrue();
+        $results[] = (new Booleans(
+            $object->facet === $aliasedFacet
+        ))->assertTrue();
 
         try {
-            (new ReflectionInjector(new FacetRegistry()))->create(NeedsBuiltinParameter::class);
-            $results[] = (new Strings(""))->assertNotEmpty("builtin parameter should fail");
+            (new ReflectionInjector(
+                new FacetRegistry()
+            ))->create(NeedsBuiltinParameter::class);
+            $results[] = (new Strings(
+                ""
+            ))->assertNotEmpty("builtin parameter should fail");
         } catch (ConfigurationException $e) {
-            $results[] = (new Strings($e->getMessage()))->assertContains("must be a class/interface type");
+            $results[] = (new Strings(
+                $e->getMessage()
+            ))->assertContains("must be a class/interface type");
         }
 
         try {
-            (new ReflectionInjector(new FacetRegistry()))->create(NeedsMissingFacet::class);
-            $results[] = (new Strings(""))->assertNotEmpty("missing facet should fail");
+            (new ReflectionInjector(
+                new FacetRegistry()
+            ))->create(NeedsMissingFacet::class);
+            $results[] = (new Strings(
+                ""
+            ))->assertNotEmpty("missing facet should fail");
         } catch (FacetException $e) {
-            $results[] = (new Strings($e->getMessage()))->assertContains("Facet not available");
+            $results[] = (new Strings(
+                $e->getMessage()
+            ))->assertContains("Facet not available");
         }
 
         try {

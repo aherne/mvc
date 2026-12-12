@@ -23,8 +23,10 @@ class BlankTest
     public function run()
     {
         $result = TestHelper::runPhp(
-            'new \Lucinda\MVC\Response\Blank(\Lucinda\MVC\Response\HttpStatus::NO_CONTENT);'.
-            '(new \Lucinda\MVC\Response\Blank(\Lucinda\MVC\Response\HttpStatus::NO_CONTENT))->run();'
+            'new \Lucinda\MVC\Response\Blank(\Lucinda\MVC\Respo' .
+                'nse\HttpStatus::NO_CONTENT);' .
+            '(new \Lucinda\MVC\Response\Blank(\Lucinda\MVC\Resp' .
+                'onse\HttpStatus::NO_CONTENT))->run();'
         );
 
         return [

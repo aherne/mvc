@@ -1,4 +1,5 @@
 <?php
+
 namespace Lucinda\MVC\Response\Transformer;
 
 /**
@@ -13,5 +14,5 @@ interface Body extends Transformer
      * operation
      * @return string Resolved transform produced by this body
      */
-    function transform(string $source): string;
+    public function transform(string $source): string;
 }

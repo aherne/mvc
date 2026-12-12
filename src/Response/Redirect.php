@@ -3,7 +3,6 @@
 namespace Lucinda\MVC\Response;
 
 use Lucinda\MVC\Exceptions\Response\Exception;
-
 use Lucinda\MVC\Response;
 
 /**
@@ -11,7 +10,7 @@ use Lucinda\MVC\Response;
  */
 class Redirect implements Response
 {
-    const SUPPORTED_STATUSES = [301, 302, 303, 304, 307, 308];
+    public const SUPPORTED_STATUSES = [301, 302, 303, 304, 307, 308];
     /**
      * Outcome or HTTP status selected for the response
      */
@@ -33,12 +32,16 @@ class Redirect implements Response
      * response
      * @throws Exception If not supported http statuses are used
      */
-    public function __construct(string $location, HttpStatus $status = HttpStatus::FOUND)
-    {
+    public function __construct(
+        string $location,
+        HttpStatus $status = HttpStatus::FOUND
+    ) {
         $this->location = $location;
         $this->status = $status;
         if (!in_array($this->status->value, self::SUPPORTED_STATUSES)) {
-            throw new Exception("Invalid redirection status: ".$status->value);
+            throw new Exception(
+                "Invalid redirection status: " . $status->value
+            );
         }
     }
 
@@ -61,11 +64,12 @@ class Redirect implements Response
     public function run(): void
     {
         if ($this->preventCaching) {
-            header("Cache-Control: no-cache, no-store, must-revalidate"); // HTTP 1.1.
+            header("Cache-Control: no-cache, no-store, must-revalidate");
+            // HTTP 1.1.
             header("Pragma: no-cache");
             header("Expires: 0");
         }
-        header('Location: '.$this->location, true, $this->status->value);
+        header('Location: ' . $this->location, true, $this->status->value);
         exit();
     }
 }
